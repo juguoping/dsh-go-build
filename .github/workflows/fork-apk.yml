@@ -20,6 +20,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
+      - name: Free disk space
+        run: |
+          set -e
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android/sdk/ndk /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost 2>/dev/null || true
+          sudo rm -rf /opt/hostedtoolcache/go /opt/hostedtoolcache/node 2>/dev/null || true
+          sudo apt-get clean
+          df -h / | tail -2
+
       - uses: actions/checkout@v4
 
       - uses: actions/setup-java@v4
