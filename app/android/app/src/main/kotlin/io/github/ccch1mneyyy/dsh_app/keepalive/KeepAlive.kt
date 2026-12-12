@@ -75,7 +75,32 @@ internal object KeepAlive {
                 }
             }
         }
-        if (mayShowUi(why) && !MainActivity.inForeground) showUi(app)
+        if (mayShowUi(why) && !MainActivity.inForeground && gate(app, why)) showUi(app)
+    }
+
+    /**
+     * 划掉任务后的拉起闸门，防止「划掉→弹回→再划→再弹」的死循环。
+     *
+     * 规则：60 秒内只拉一次；连续被划掉 3 次就静默 10 分钟。
+     * 用户真想关掉时，划两下就能停；想让它常驻时，正常使用不会触发冷却。
+     */
+    private fun gate(app: Context, why: String): Boolean {
+        if (why != WHY_TASK_REMOVED) return true
+        val sp = app.getSharedPreferences("keepalive", Context.MODE_PRIVATE)
+        val now = System.currentTimeMillis()
+        if (now < sp.getLong("cooldown_until", 0L)) return false
+        val last = sp.getLong("last_show_ui", 0L)
+        if (now - last < 60_000L) {
+            val streak = sp.getInt("streak", 0) + 1
+            if (streak >= 3) {
+                sp.edit().putLong("cooldown_until", now + 10 * 60_000L).putInt("streak", 0).apply()
+            } else {
+                sp.edit().putInt("streak", streak).apply()
+            }
+            return false
+        }
+        sp.edit().putLong("last_show_ui", now).putInt("streak", 0).apply()
+        return true
     }
 
     /** 把界面带到前台。Android 10+ 后台启动 Activity 需要悬浮窗权限。 */
