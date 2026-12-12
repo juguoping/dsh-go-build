@@ -40,6 +40,14 @@ class DshService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val controller = RuntimeController.get(this)
+        // startForegroundService 的 5 秒债：先把通知发出去，避免系统判定超时直接杀进程。
+        // 后面的分支（准备中 / 安装中 / 已停止）会按需要再更新通知内容。
+        if (!running) {
+            runCatching {
+                ensureChannel(this)
+                foreground(buildNotification(this, controller))
+            }
+        }
         when (intent?.action) {
             ACTION_INSTALL -> if (!controller.rootMaintenanceBlocksRuntime()) {
                 protection.detach(this)
