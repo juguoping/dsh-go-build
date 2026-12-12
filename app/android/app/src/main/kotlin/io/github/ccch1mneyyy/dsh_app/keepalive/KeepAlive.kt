@@ -53,41 +53,46 @@ internal object KeepAlive {
         }
     }
 
-    /** 只补「已经不在了」的那一份：活着的时候除了续上闹钟什么都不做。 */
+    /**
+     * 被系统叫醒时补一次：服务不在就拉服务，界面不在前台就拉界面。
+     *
+     * 划掉最近任务也走这里——用户明确要求「划掉后自动回到 App」，
+     * 所以 task-removed 不再短路：服务活着只代表引擎在跑，界面已经没了。
+     * 已经在跑（前台）的时候两件事都不做。
+     */
     fun wake(context: Context, why: String) {
         if (!ON) return
         val app = context.applicationContext
         runCatching { schedule(app) }
-        // 引擎还在跑：重新布好闹钟就退出，不重启、不弹界面。
-        // 划掉最近任务只把服务当作唯一依据：那一瞬间阶段可能正在切换，不该被当成「死了」。
-        if (why == WHY_TASK_REMOVED) {
-            if (DshService.isRunning) return
-        } else if (alive(app)) {
-            return
-        }
-        runCatching {
-            val intent = Intent(app, DshService::class.java).setAction(DshService.ACTION_START)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                app.startForegroundService(intent)
-            } else {
-                app.startService(intent)
-            }
-        }
-        // 界面只在「开机 / 解锁 / 覆盖安装」这三种真正主动的场景叫回来。
-        // 划掉任务、被系统杀掉、闹钟兜底：只把引擎拉起来，绝不抢前台。
-        if (mayShowUi(why) && !MainActivity.inForeground && Settings.canDrawOverlays(app)) {
+        val serviceUp = if (why == WHY_TASK_REMOVED) DshService.isRunning else alive(app)
+        if (!serviceUp) {
             runCatching {
-                app.startActivity(
-                    Intent(app, MainActivity::class.java)
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
-                )
+                val intent = Intent(app, DshService::class.java).setAction(DshService.ACTION_START)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    app.startForegroundService(intent)
+                } else {
+                    app.startService(intent)
+                }
             }
+        }
+        if (mayShowUi(why) && !MainActivity.inForeground) showUi(app)
+    }
+
+    /** 把界面带到前台。Android 10+ 后台启动 Activity 需要悬浮窗权限。 */
+    private fun showUi(app: Context) {
+        if (!Settings.canDrawOverlays(app)) return
+        runCatching {
+            app.startActivity(
+                Intent(app, MainActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+            )
         }
     }
 
-    /** 只有这几种被动唤醒允许把界面带到前台。 */
+    /** 哪些场景允许把界面带到前台。划掉任务也算，用户要求回来。 */
     private fun mayShowUi(why: String): Boolean =
-        why == Intent.ACTION_BOOT_COMPLETED ||
+        why == WHY_TASK_REMOVED ||
+            why == Intent.ACTION_BOOT_COMPLETED ||
             why == Intent.ACTION_LOCKED_BOOT_COMPLETED ||
             why == Intent.ACTION_USER_PRESENT ||
             why == Intent.ACTION_MY_PACKAGE_REPLACED
