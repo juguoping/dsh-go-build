@@ -1,0 +1,101 @@
+# fork 出来的临时构建：用 GitHub 托管的 ubuntu-latest，不依赖自建 runner。
+# 产出的 APK 用 debug 签名（仓库没有 key.properties），装之前必须卸载官方版，
+# 卸载会清掉 App 私有目录——proot 里的 /root/.dsh 也在那，先备份。
+name: Fork APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      abi:
+        description: Target ABI
+        required: false
+        default: android-arm64
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Free disk space
+        run: |
+          set -e
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android/sdk/ndk /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost 2>/dev/null || true
+          sudo rm -rf /opt/hostedtoolcache/go /opt/hostedtoolcache/node 2>/dev/null || true
+          sudo apt-get clean
+          df -h / | tail -2
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.7
+          cache: true
+
+      - name: Install NDK
+        run: |
+          SDK="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          for i in 1 2 3 4; do
+            rm -rf "$ANDROID_HOME/ndk/28.2.13676358"
+            if printf 'y\n' | "$SDK" --install "ndk;28.2.13676358" > /tmp/ndk.log 2>&1; then
+              echo "NDK ok on try $i"; break
+            fi
+            echo "NDK try $i failed"; tail -5 /tmp/ndk.log || true; sleep 10
+          done
+          ls "$ANDROID_HOME/ndk"
+
+      - name: flutter pub get
+        working-directory: app
+        run: flutter pub get
+
+      - name: build apk
+        working-directory: app
+        env:
+          GRADLE_OPTS: -Xmx6g -Dorg.gradle.daemon=false
+        run: |
+          flutter build apk --release \
+            --flavor arm64 \
+            --build-name 1.9.2 \
+            --build-number 12152155
+
+      - name: Merge official runtime and sign
+        run: |
+          set -euo pipefail
+          curl -fSL -o /tmp/official.apk \
+            https://github.com/ccch1mneyyy/dsh-Go/releases/download/v1.9.2/dsh-go-1.9.2-arm64.apk
+          python3 tooling/fork_merge.py /tmp/official.apk \
+            app/build/app/outputs/flutter-apk/app-arm64-release.apk /tmp/merged-unsigned.apk
+          base64 -d tooling/fork-signing.p12.b64 > /tmp/fork.p12
+          BT=$(ls -1d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          "$BT/zipalign" -f -p 4 /tmp/merged-unsigned.apk /tmp/merged-aligned.apk
+          "$BT/apksigner" sign --ks /tmp/fork.p12 --ks-type PKCS12 \
+            --ks-pass pass:dshfork --ks-key-alias dshfork \
+            --out /tmp/dsh-go-fork.apk /tmp/merged-aligned.apk
+          "$BT/apksigner" verify --print-certs /tmp/dsh-go-fork.apk || true
+          ls -la /tmp/dsh-go-fork.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dsh-go-apk-arm64
+          path: /tmp/dsh-go-fork.apk
+          if-no-files-found: error
+
+      - name: Publish release asset
+        if: success()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.9.2-fork-${{ github.run_number }}
+          name: DSH Go 1.9.2 fork (keepalive + AllowAll)
+          body: |
+            1.9.2 + keepalive + AllowAll，fork 签名（装前卸载官方版）
+          files: /tmp/dsh-go-fork.apk
+          make_latest: true

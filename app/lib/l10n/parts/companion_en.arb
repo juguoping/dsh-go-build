@@ -1,0 +1,1430 @@
+{
+  "companionPhoneConnectionReplaced": "Another phone connection took over. Return to the current companion chat and retry.",
+  "@companionPhoneConnectionReplaced": {
+    "description": "A newer callback owner replaced this pending phone connection."
+  },
+  "companionPhoneSessionUnavailable": "The host can’t find this companion session (or its preset changed). Reopen her room.",
+  "@companionPhoneSessionUnavailable": {
+    "description": "The current session no longer resolves to the selected companion."
+  },
+  "companionPhoneToolsConflict": "Phone tools didn’t attach for this turn. Reopen the current companion chat and retry.",
+  "@companionPhoneToolsConflict": {
+    "description": "An older host rejected the companion phone connection without a specific reason code."
+  },
+  "companionHostSelectionChanged": "The host model changed. Check the current session before sending.",
+  "@companionHostSelectionChanged": {
+    "description": "Companion session status displayed in the room."
+  },
+  "companionLocalDisconnected": "Local engine disconnected. Make sure it’s running.",
+  "@companionLocalDisconnected": {
+    "description": "Companion session status displayed in the room."
+  },
+  "companionLocalUnavailable": "The local engine can’t open the companion chat. Check the engine and companion preset.",
+  "@companionLocalUnavailable": {
+    "description": "Companion session status displayed in the room."
+  },
+  "companionLocalModelUnavailable": "The local engine can’t use her previous model. Check your model settings.",
+  "@companionLocalModelUnavailable": {
+    "description": "Companion session status displayed in the room."
+  },
+  "companionContinuedOnPhone": "The host missed that message, so this turn switched to Light mode.",
+  "@companionContinuedOnPhone": {
+    "description": "One-turn phone fallback after confirming the host prompt was never dispatched."
+  },
+  "companionLogOnDevice": "On-device history",
+  "@companionLogOnDevice": {
+    "description": "Open this companion's local SQLite and earlier phone conversations."
+  },
+  "companionSessionUsingTool": "Using {tool}",
+  "@companionSessionUsingTool": {
+    "description": "Current tool activity in a companion session, shown on a floating or notification surface.",
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
+  "companionTitle": "Companion room",
+  "companionEntrySubtitle": "Spend some time with her",
+  "companionDefaultName": "her",
+  "companionInputHint": "Say something to {name}",
+  "companionMenu": "More",
+  "companionVoice": "Voice",
+  "companionSystemAssistant": "System digital assistant",
+  "companionAssistantChoose": "Choose the default assistant",
+  "companionAssistantChooseHint": "Set DSH Go Companion as your default assistant in Android Settings to summon her anytime.",
+  "companionAssistantSelected": "She’s your default assistant. Tap to switch back anytime.",
+  "companionAssistantSettingsMissing": "Can’t open the assistant picker. Search for “Default digital assistant” in Settings.",
+  "companionAssistantSharePage": "Include page text on wake",
+  "companionAssistantSharePageHint": "Shares only the screen text Android exposes with this turn; removable before sending.",
+  "companionAssistantPageAttached": "Page text attached",
+  "companionAssistantCalendarAccess": "Allow calendar access",
+  "companionAssistantCalendarHint": "Lets her and phone tools read visible calendar events (results are sent to the active model).",
+  "companionAssistantCalendarAllowed": "Calendar access is on. Tap to revoke in system permissions.",
+  "companionAssistantAppPermissions": "Open Android app permissions",
+  "companionStop": "Ask her to stop",
+  "companionSend": "Send",
+  "companionNotConnected": "I can't reach the engine right now. Tell me again in a bit?",
+  "companionSendFailed": "That didn't get through. Say it again?",
+  "companionAgentRetryClosed": "I may have already started on that, and I don't want to do it twice. Take a look in Tasks, then tell me whether to carry on?",
+  "companionPhoneRunStopped": "The phone work stopped partway, so I paused rather than repeat a step. Check the phone as it is now, and tell me if I should carry on.",
+  "companionLogTitle": "Log",
+  "companionContextUnsupported": "This host is too old for her persona and memories—only your message gets sent. Update the host or switch to Light mode.",
+  "companionLogEmpty": "Nothing said yet.",
+  "companionLogYou": "You",
+  "companionLogOpenChat": "Open in chat",
+  "companionLogOlder": "Load earlier messages",
+  "companionLogSteps": "{count, plural, =1{1 step} other{{count} steps}}",
+  "@companionLogSteps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companionLogFilterAll": "All",
+  "companionLogFilterMedia": "Images & files",
+  "companionLogFilterScreen": "About your screen",
+  "companionLogSearch": "Search messages",
+  "companionLogNoMatch": "Nothing matches.",
+  "companionLogScreenTag": "On screen",
+  "companionLogExpand": "Expand the log",
+  "companionLogCollapse": "Back to the room",
+  "companionLogHalf": "Half-screen log",
+  "companionOrbFrameHint": "Drag to move her, pinch to resize",
+  "companionOrbFrameReset": "Reset",
+  "companionOrbFrameDone": "Done",
+  "companionMenuHistory": "View chat history",
+  "companionMenuRestart": "Start over",
+  "companionMenuRestartHint": "Begin a new conversation",
+  "companionMenuRestartConfirm": "She’ll start fresh; earlier chats stay safely on the host.",
+  "companionMenuRemovePack": "Remove assets",
+  "companionMenuRemoveConfirm": "Deletes character assets on this phone only; chats stay intact. Re-import anytime.",
+  "companionCreditAuthor": "By {name}",
+  "companionSetupTitle": "Bring her home",
+  "companionSetupBody": "Character assets are kept out of the app install. Import a zip pack to meet her.",
+  "companionSetupImport": "Import asset pack",
+  "companionFailedTitle": "She couldn't come out",
+  "companionFailedBody": "Couldn’t load her ({reason}). Try re-importing the asset pack.",
+  "companionFailedBodyPlain": "Your companion didn't load just now. Try again first; if that doesn't help, import the asset pack again.",
+  "companionPackBroken": "Can’t open this file—it may be damaged or not an asset pack.",
+  "companionPackRuntimeMismatch": "This pack’s runtime doesn’t match your app version.",
+  "companionPackNoRuntime": "Character-only pack—import a full asset pack with the runtime first.",
+  "companionPackNoModel": "No Live2D model (.model3.json) found. Zip the entire model folder and retry.",
+  "companionPackUnsafe": "Blocked: this pack contains disallowed files or paths.",
+  "companionPackTooLarge": "This asset pack is too large.",
+  "companionPackStorage": "Couldn't write the files. Check your phone's free storage.",
+  "companionGreetFirst": "Hi, I'm {name}. I live here now, nice to meet you.",
+  "companionGreetMorning": "Morning! Don't skip breakfast today.",
+  "companionGreetNoon": "It's noon already. Have you eaten?",
+  "companionGreetAfternoon": "Good afternoon. I was just daydreaming.",
+  "companionGreetEvening": "Good evening. How was your day?",
+  "companionGreetLate": "Still up this late?",
+  "companionGreetLong": "It's been a while! I thought you'd forgotten me.",
+  "companionGreetBack": "Hm? Back again.",
+  "companionGreetEasterEgg": "I heard ten knocks over on the About page... did you find the hidden pass?",
+  "companionGreetStargazer": "Whoa, I saw the star you lit for DSH Go! With your light ahead, the deep sea isn't dark at all.",
+  "companionGreetWorkshopLikes": "Good news! Your Workshop creations have reached {total} likes — people really love them.",
+  "@companionGreetWorkshopLikes": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "companionGreetWorkshopLikesWork": "Good news! Your “{title}” has reached {total} likes — people really love it.",
+  "@companionGreetWorkshopLikesWork": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "companionGreetWorkshopDownloads": "Whoa, your Workshop creations have been installed {total} times already!",
+  "@companionGreetWorkshopDownloads": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "companionGreetWorkshopDownloadsWork": "Whoa, your “{title}” has been installed {total} times already!",
+  "@companionGreetWorkshopDownloadsWork": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "companionWake": "Mm... I wasn't asleep. Just resting my eyes.",
+  "companionPat1": "Hehe... you can keep going a little longer.",
+  "companionPat2": "Mmm, that's nice.",
+  "companionPat3": "You're messing up my hair.",
+  "companionTapHead1": "What's up?",
+  "companionTapHead2": "Hm?",
+  "companionTapFace1": "Don't poke my face.",
+  "companionTapFace2": "Whoa, your hands are cold.",
+  "companionTapFace3": "Is there something on my face?",
+  "companionTapBody1": "Oh! You startled me.",
+  "companionTapBody2": "What is it?",
+  "companionTapBody3": "I just washed this apron!",
+  "companionTapTail1": "Tails are not for touching!",
+  "companionTapTail2": "Eek, that tickles.",
+  "companionTapTail3": "This is a very important tail.",
+  "companionTapLegs1": "Is something on the floor?",
+  "companionTapLegs2": "Where are you looking?",
+  "companionTease1": "Stop it, I'm getting dizzy.",
+  "companionTease2": "One more poke and I'm ignoring you!",
+  "companionTease3": "Don't you have anything better to do?",
+  "companionShake1": "Whoa, stop shaking!",
+  "companionShake2": "I'm so dizzy… the water's sloshing everywhere.",
+  "companionShake3": "Keep that up and I'll start blowing bubbles!",
+  "companionShakeDizzy": "My head is spinning…",
+  "companionStatusIdle": "Daydreaming",
+  "companionStatusListening": "Listening",
+  "companionStatusThinking": "Thinking",
+  "companionStatusSpeaking": "Talking",
+  "companionStatusSleeping": "Asleep",
+  "companionStatusAway": "Away",
+  "companionListening": "Listening…",
+  "companionTouchHint": "Try patting her head",
+  "companionArriving": "She's swimming over…",
+  "companionPrivacyLine": "Assets stay on this phone. Chats go through the current host.",
+  "companionMemoryTitle": "What she remembers",
+  "companionMemoryCard": "Card",
+  "companionMemoryPerson": "Person",
+  "companionMemoryDiary": "Diary",
+  "companionMemoryImpression": "Her impression of you",
+  "companionMemorySearchTitle": "Memory search",
+  "companionMemorySearchDescription": "Download an ~24 MB model to search related memories right on this phone.",
+  "companionMemorySearchDownload": "Download model",
+  "companionMemorySearchReady": "Local model is ready",
+  "companionMemorySearchDownloading": "Downloading…",
+  "companionMemorySearchFailed": "Couldn’t prepare the local model. Retry the download.",
+  "companionMemorySearchUnavailable": "Local memory search is not available on this device.",
+  "companionMemoryScope": "Saved on {host}, shared by both modes. You can edit or forget these anytime.",
+  "companionMemoryAdd": "Add",
+  "companionMemoryEdit": "Update current details",
+  "companionMemorySave": "Save",
+  "companionMemoryHint": "For example: I like unsweetened tea and don't drink coffee",
+  "companionMemoryForget": "Forget",
+  "companionMemoryForgetTitle": "Have her forget this?",
+  "companionMemoryEmpty": "Nothing saved yet",
+  "companionMemoryEmptyHint": "She picks things up as you chat—or jot down anything you want her to remember.",
+  "companionMemoryUnsupported": "This host can't keep her memories yet",
+  "companionMemoryUnsupportedHint": "Unavailable over DSH Remote relay, or this host’s dsh-go bridge needs an update.",
+  "companionMemoryLoadFailed": "Couldn't load",
+  "companionMemoryRetry": "Retry",
+  "companionMemoryConflict": "It was just changed elsewhere, so it's been refreshed",
+  "companionMemoryFull": "The list is full. Delete some first",
+  "companionMemorySaveFailed": "Couldn't save. Try again?",
+  "companionStatusSnacking": "Having a snack",
+  "companionStatusPlaying": "Playing with the bubble",
+  "companionStatusResting": "Resting on the cushion",
+  "companionSnack1": "Nom! So good!",
+  "companionSnack2": "Seaweed flavour. Thank you.",
+  "companionSnack3": "Mm... can I have another?",
+  "companionPlay1": "Hey, got it!",
+  "companionPlay2": "The bubble is so squishy. Fun!",
+  "companionPlay3": "It floated back again.",
+  "companionRest1": "I'll lean here for a while, then.",
+  "companionRest2": "Go on, I'm listening.",
+  "companionTouchHintHome": "Tap the shell, the bubble and the cushion, or drag a snack to her mouth",
+  "companionMenuMode": "How she talks",
+  "companionModeLight": "Light",
+  "companionModeLightHint": "Chat only. The phone talks to the model; no engine",
+  "companionModeFull": "Full",
+  "companionModeFullHint": "DSH on the host, with tools and phone control",
+  "companionModelTitle": "Her model",
+  "companionModelFullHint": "Screen remarks and memory use it too",
+  "companionModelFlash": "DeepSeek Flash",
+  "companionModelFlashHint": "Fast and cheap",
+  "companionModelPro": "DeepSeek V4 Pro",
+  "companionModelProHint": "Smarter, a bit slower and costlier",
+  "companionLightNoKey": "Light mode needs a DeepSeek API key. Add one in Settings and we can talk.",
+  "companionLightBadKey": "The API key seems wrong, or it is no longer valid.",
+  "companionLightBusy": "It is busy over there. Tell me again in a bit?",
+  "companionNotConnectedTryLight": "I can't reach your computer right now. Check the connection, or switch to Light in How she talks.",
+  "companionHostModelUnavailable": "There isn't a model ready on your computer yet. Choose one so we can talk, or switch to Light in How she talks.",
+  "companionHostUnavailable": "I can't start this chat through your computer yet. Check the connection and updates, or switch to Light in How she talks.",
+  "companionMenuRestartLightHint": "Start a new conversation and keep earlier records",
+  "companionMenuRestartLightConfirm": "Start a new conversation. Memories and earlier chat records will be kept.",
+  "companionInviteRest": "Rest on the cushion with me for a bit?",
+  "companionInviteAccept": "Sure",
+  "companionInviteDecline": "Not now",
+  "companionInviteYes1": "Hehe, just for a little while.",
+  "companionInviteYes2": "I'll get comfy. You relax too.",
+  "companionMenuPace": "How often she speaks up",
+  "companionPaceHint": "She only speaks up when you sit quietly together—never late at night, and at most one invite per visit.",
+  "companionPaceQuiet": "Quiet",
+  "companionPaceQuietHint": "Never unasked; she talks when you talk to her",
+  "companionPaceRare": "Now and then",
+  "companionPaceRareHint": "Up to 2 times a day, at least 6 hours apart",
+  "companionPaceOften": "Often",
+  "companionPaceOftenHint": "Up to 6 times a day, at least 2 hours apart",
+  "companionPaceChatty": "Chatty",
+  "companionPaceChattyHint": "Up to 12 times a day, at least half an hour apart",
+  "companionSetupBundled": "Bring her home",
+  "companionSetupBodyBundled": "She’s bundled with the app—one tap unpacks her locally. You can also import other packs or zipped Live2D models.",
+  "companionSetupImportOther": "Import another pack",
+  "companionMenuRemoveConfirmBundled": "Deletes unpacked assets on this phone only; chats stay safe and you can bring her back anytime.",
+  "companionHug1": "Mm... a hug.",
+  "companionHug2": "I feel safe like this.",
+  "companionHug3": "A little longer, just a little.",
+  "companionBondTitle": "You two",
+  "companionBond0": "Just met",
+  "companionBond1": "Familiar",
+  "companionBond2": "Friends",
+  "companionBond3": "Close",
+  "companionBond4": "Very close",
+  "companionBond5": "Inseparable",
+  "companionCloser1": "I think... I'm not so nervous anymore.",
+  "companionCloser2": "Being with you feels easier and easier.",
+  "companionCloser3": "Keep coming back, okay? I'll miss you.",
+  "companionCloser4": "Even sitting quietly feels nice with you here.",
+  "companionCloser5": "Somewhere along the way, having you here became part of my day.",
+  "companionPatClose": "I love it when you pat my head.",
+  "companionHugClose": "You can hold me tighter, you know.",
+  "companionTaskDoneUntitled": "Your task over there is done.",
+  "companionTaskFailedUntitled": "Your task over there seems to have hit an error. Take a look?",
+  "companionTaskOpen": "Take a look",
+  "companionMenuSignals": "What she brings up",
+  "companionAlwaysOn": "Stay with me",
+  "companionAlwaysOnHint": "Keeps her in your notification shade so you can reply even outside her room.",
+  "companionAlwaysOnRunning": "She's with you in the notifications",
+  "companionAlwaysOnNoNotify": "Notifications are off; turn them on to reply to her there",
+  "companionAlwaysOnFailed": "She couldn't stay this time; try turning it on again",
+  "companionSignalsHint": "Local-only remarks in her room—never sent to the model. Shares quota with “How often she speaks up” (off at night or on Quiet).",
+  "companionSignalState": "Keep track of other conversations",
+  "companionSignalStateHint": "She notices when another conversation on this host finishes or fails",
+  "companionSignalSpeech": "Mention it",
+  "companionSignalSpeechHint": "She says a short line while you're quiet",
+  "companionSignalVoice": "Say it out loud",
+  "companionSignalVoiceHint": "Reads the line aloud when her voice is on",
+  "companionSignalNight": "Late-night reminder to rest",
+  "companionSignalNightHint": "After a while in her room late at night, she gently reminds you once",
+  "companionSignalLateUse": "It's so late and you're still here with me... maybe rest a little?",
+  "companionRecallTitle": "Remember things in full mode",
+  "companionRecallHint": "Turning it on starts a new conversation; changing what she remembers turns it off",
+  "companionRecallConfirm": "Sends up to 12 confirmed memories with every full-mode reply and starts a fresh chat (the current one stays in your list). Editing memories turns this off automatically.",
+  "companionRecallTurnOn": "Turn on",
+  "companionRecallOn": "From this new conversation on, I'll keep in mind what you asked me to remember.",
+  "companionRecallBusy": "Another conversation is already using automatic recall. Turn it off there first.",
+  "companionRecallUnsupported": "This host can't turn on automatic recall right now",
+  "companionRecallFailed": "Automatic recall didn't turn on. Try again.",
+  "companionRecallOff": "Automatic recall is off. Your next message starts a new conversation.",
+  "companionRecallOffFailed": "Automatic recall didn't turn off. Try again.",
+  "companionRecallStopped": "Auto-recall paused after a memory change and started a new chat. Re-enable anytime in the menu.",
+  "companionMenuVoice": "Her voice",
+  "companionMenuVoiceHint": "Reads her words aloud with the phone's own voice",
+  "companionVoiceHello": "Hi, this is my voice. Keep it on if you like it.",
+  "companionVoiceUnavailable": "No Chinese voice installed. Add one under Text-to-speech in system settings.",
+  "companionWidgetWaiting": "Waiting for you in the room",
+  "companionVoiceOn": "Let her speak",
+  "companionVoiceOffHint": "When you turn it on, she says hello in the chosen voice first.",
+  "companionVoiceOff": "Off",
+  "companionVoiceSource": "Voice",
+  "companionVoiceSystem": "The phone's own",
+  "companionVoiceSystemHint": "System text-to-speech, works offline",
+  "companionVoiceOpenai": "OpenAI-compatible API",
+  "companionVoiceOpenaiHint": "Works with OpenAI, SiliconFlow, and self-hosted GPT-SoVITS, CosyVoice, or edge-tts",
+  "companionVoiceCustom": "Custom HTTP",
+  "companionVoiceCustomHint": "Anything else: describe the request and the reply",
+  "companionVoiceApi": "API",
+  "companionVoiceBase": "Address",
+  "companionVoiceBaseHelper": "Up to /v1; the app adds /audio/speech",
+  "companionVoiceKeyHelper": "Kept in this phone's secure storage",
+  "companionVoiceModel": "Model",
+  "companionVoiceVoice": "Voice",
+  "companionVoiceVoiceHelper": "The service's voice name, like alloy, or a speaker on your own server",
+  "companionVoiceRequest": "Request",
+  "companionVoiceUrl": "Request URL",
+  "companionVoiceUrlHelper": "{text} works in the URL too",
+  "companionVoiceMethod": "Method",
+  "companionVoiceHeaders": "Headers",
+  "companionVoiceHeadersHelper": "One per line; kept in secure storage",
+  "companionVoiceBody": "Body",
+  "companionVoiceBodyHelper": "{text} becomes what she says",
+  "companionVoiceField": "Audio field",
+  "companionVoiceFieldHelper": "For JSON replies, enter the audio field path (e.g. data.audio, base64 or URL); leave blank for raw audio",
+  "companionVoicePrivacy": "What she says is sent to the service you enter.",
+  "companionVoicePreview": "Preview",
+  "companionVoicePreviewing": "Requesting…",
+  "companionVoicePreviewOk": "It works. Did you hear her?",
+  "companionVoicePreviewFailed": "Didn't work: {reason}",
+  "companionVoiceNotSetUp": "Fill in the address above first.",
+  "companionVoiceFallback": "Couldn't reach her voice service, so the phone's own voice stood in",
+  "companionGreetFirstNameless": "Hi, I live here now. Nice to meet you.",
+  "companionRenamed": "\"{name}\"... okay, that's my name from now on.",
+  "companionVoicePreset": "Popular services",
+  "companionVoicePresetHint": "Xiaomi MiMo, OpenAI, SiliconFlow, Alibaba Model Studio: just add a key",
+  "companionVoiceService": "Service",
+  "companionVoiceKeyWhere": "Get one at {site}; kept in this phone's secure storage",
+  "companionVoiceVoiceCustomHelper": "Pick one, or type a voice ID the service gave you",
+  "companionVoiceStyle": "Speaking style",
+  "companionVoiceStyleHelper": "Describe her tone and the service reads in it; leave empty for the default gentle girl's voice",
+  "companionVoiceFemale": "female",
+  "companionVoiceMale": "male",
+  "companionClonePreset": "Preset voices",
+  "companionCloneMine": "Clone a voice",
+  "companionVoicePresetVoice": "Preset voice",
+  "companionCloneRecording": "Recording",
+  "companionCloneHelper": "Pick a 5–30s clean single-speaker mp3/wav (≤7 MB) of yourself or someone who consented. Sent to Xiaomi on every spoken line.",
+  "companionCloneNone": "No recording yet",
+  "companionCloneReady": "Uploaded · {detail}",
+  "companionCloneSeconds": "{n} s",
+  "companionClonePick": "Choose a recording",
+  "companionCloneReplace": "Replace",
+  "companionCloneTooLarge": "The recording is too large (7 MB at most). Trim it and try again.",
+  "companionCloneNotAudio": "Only mp3 or wav recordings work.",
+  "companionCloneFailed": "Couldn't read that recording.",
+  "companionMenuPersona": "About her",
+  "companionPersonaName": "Name",
+  "companionPersonaNameHelper": "Leave empty for the pack's name",
+  "companionPersonaCallMe": "What she calls you",
+  "companionPersonaCallMeHint": "e.g. Sam",
+  "companionPersonaCallMeHelper": "Leave empty for nothing in particular",
+  "companionPersonaText": "Persona",
+  "companionPersonaTextLabel": "Who she is and how she talks",
+  "companionPersonaTextHelper": "Write her personality, backstory, voice, and boundaries freely; the app only adds expression tags.",
+  "companionPersonaReset": "Reset",
+  "companionPersonaFooter": "Active next reply in Light mode, or on your next message in Full mode.",
+  "companionMenuMoves": "Moves and faces",
+  "companionMovesHint": "Model expressions & motions: enabled ones are available to the AI (up to 24 each, in order). Tap a name to rename, ▶ to preview.",
+  "companionMovesNone": "This model brings no expressions or motions of its own; she uses her built-in ones.",
+  "companionMovesRename": "Rename",
+  "companionMovesTry": "Try it",
+  "companionPackLegacyModel": "Old Cubism 2 model (.moc)—this phone only reads Cubism 3+ (.moc3). Re-export as moc3 in Cubism Editor and retry.",
+  "companionFailedMocVersion": "Model is too new (moc v{version}; supported up to v{latest}). Re-export for an older version in Cubism Editor.",
+  "companionMenuAdapt": "Fit this model",
+  "companionAdaptHint": "Uses your model (billed per call) to map her head, eyes, expressions, and touch zones.\n\nSends only names, parameter lists, your note, and the current map—never model files or textures.",
+  "companionAdaptOffer": "This model needs a quick one-time AI fitting (billed to your key; sends parameter names only, never model files). Future imports auto-fit unless turned off in the menu.",
+  "companionAdaptOfferYes": "Fit it",
+  "companionAdaptOfferNo": "Not now",
+  "companionAdaptNote": "What's off? (optional)",
+  "companionAdaptNoteHint": "For example: patting her head does nothing, her face goes dark when she's happy",
+  "companionAdaptRun": "Let the AI fit it",
+  "companionAdaptUndo": "Undo the fitting",
+  "companionAdaptAuto": "Fit new models when they're imported",
+  "companionAdaptStart": "Let me get used to this new body…",
+  "companionAdaptDone": "There, I've got the hang of this body.",
+  "companionAdaptDoneNote": "There, I've got the hang of this body. {note}",
+  "companionAdaptUndone": "OK, back to how I was.",
+  "companionAdaptNoKey": "To fit me with your model, add an API key in Settings first.",
+  "companionAdaptFailed": "That didn't work ({reason}). You can try again from Fit this model in the menu.",
+  "companionAdaptUnreadable": "the model's answer made no sense",
+  "companionAdaptEmpty": "the model found nothing to match",
+  "companionAdaptNetwork": "no connection",
+  "companionMemoryMigrationPending": "Some older memories have not moved yet. The originals are still kept. You can try again later.",
+  "companionMemoryWaiting": "Memory extraction is waiting. Your original words are saved on this phone.",
+  "companionMemoryWidgetPending": "The old line on the widget will clear shortly.",
+  "companionMemoryConfiguration": "This channel is not ready to save new memories automatically. Your words are kept; you can still edit memories.",
+  "companionMemoryWording": "Edit wording only",
+  "companionMemoryPin": "Pin",
+  "companionMemoryUnpin": "Unpin",
+  "companionMemoryConfirmReality": "This is true of my real life",
+  "companionMemorySources": "My original words",
+  "companionMemoryEditSource": "Edit these words",
+  "companionMemoryDeleteSource": "Delete the phone copy",
+  "companionMemoryDeleteSourceHint": "Deletes this phone copy and memories relying solely on it; host chats and other copies stay safe.",
+  "companionMemoryNoSource": "This was written by hand, or its original source is no longer available.",
+  "companionMemoryCleanupUnknown": "I can't confirm all the original messages that should be deleted. Nothing was deleted.",
+  "companionMemoryTooLong": "Too long to extract automatically from this version",
+  "companionMemoryNotExtracted": "This batch was not saved as memories",
+  "companionMemoryPending": "Not processed yet",
+  "companionMemorySourceKept": "Original words kept",
+  "companionMemoryDisplayOnly": "Old record, kept for viewing",
+  "companionMemoryCancelled": "Plan cancelled",
+  "companionMemoryLess": "Bring this up less",
+  "companionMemoryNever": "Do not bring this up",
+  "companionMemoryNormal": "Okay to bring up again",
+  "companionMemoryCancelPlan": "Cancel this plan",
+  "companionMemoryActions": "Options for this memory",
+  "companionMemoryWhich": "Which one do you mean?",
+  "companionMemoryForgotten": "Okay, it's forgotten.",
+  "companionMemoryNeverDone": "Okay, I won't bring it up.",
+  "companionMemoryLessDone": "Okay, I'll mention it less.",
+  "companionMemoryNormalDone": "Sure, we can talk about it whenever you like.",
+  "companionMemoryCancelledDone": "Okay, I won't wait to ask you about it.",
+  "companionMemoryCorrected": "Oh, I had that mixed up.",
+  "companionMemoryHostSourceRemaining": "Phone copy deleted. The host chat remains—delete it from your chat list if needed.",
+  "companionMemoryHostRestarted": "The host has restarted. Your message is saved; tap Send again to continue.",
+  "companionMemoryUsage": "Model usage",
+  "companionMemoryUsageHint": "Recent captured companion calls. “Unknown” isn’t free; costs are estimates, not provider bills.",
+  "companionMemoryUsageUnknown": "Unknown",
+  "companionMemoryUsageExtract": "Memory extraction",
+  "companionMemoryUsageOrganize": "Memory consolidation",
+  "companionMemoryUsageChat": "Chat",
+  "companionMemoryUsageWaiting": "Waiting for usage records",
+  "companionMemoryUsageIncomplete": "Usage coverage is incomplete; known records are kept",
+  "companionMemoryUsageInput": "Uncached input",
+  "companionMemoryUsageCacheRead": "Cache read",
+  "companionMemoryUsageCacheWrite": "Cache write",
+  "companionMemoryUsageOutput": "Output",
+  "companionMemoryUsageCost": "Estimated cost",
+  "companionMemoryUsageNotSent": "Not sent locally",
+  "companionMemoryUsageEmpty": "No usage recorded yet",
+  "companionMemoryHostUnsupported": "This host is too old for her memories—update the host to enable them.",
+  "companionMemoryPostponedDone": "Okay, let's pick it up once you have a new time.",
+  "companionTasksTitle": "Errands",
+  "companionTasksEmpty": "You haven't asked me to do anything yet.",
+  "companionTasksEarlier": "Earlier errands",
+  "companionTaskMissing": "I can't find this one anymore.",
+  "companionTaskChanged": "This was changed later. I'm going with the latest.",
+  "companionReminderEdit": "Change reminder",
+  "companionReminderCancel": "Don't remind me",
+  "companionReminderText": "Remind you about",
+  "companionReminderWhen": "Date and time",
+  "companionReminderWhenHint": "Like 2026-11-21 08:00",
+  "companionReminderZone": "Time zone",
+  "companionReminderZoneHint": "Like Asia/Shanghai or +08:00",
+  "companionReminderQueued": "Okay, I've saved the reminder request. I haven't confirmed it's set.",
+  "companionReminderDone": "All set. I'll ping you on time.",
+  "companionReminderUnknown": "I'm not sure this one got set. Mind checking your system alarms?",
+  "companionReminderFailed": "Sorry, I couldn't set this one.",
+  "companionReminderCancelled": "Okay, I won't remind you about this.",
+  "companionReminderTextMissing": "What should I remind you about?",
+  "companionReminderDateMissing": "Which day should I remind you?",
+  "companionReminderTimeMissing": "What time that day?",
+  "companionReminderZoneMissing": "Which time zone should I use?",
+  "companionReminderGap": "That time gets skipped that day (daylight saving). Pick another time?",
+  "companionReminderOverlap": "That time happens twice that day. Which one?",
+  "companionReminderFirst": "The first one",
+  "companionReminderSecond": "The second one",
+  "companionReminderNotificationsMissing": "Set! Turn on notifications in system settings so I can actually reach you.",
+  "companionReminderChannelMissing": "Set! Enable the Reminders notification channel in system settings so it can ring.",
+  "companionReminderGroupMissing": "Set! Enable the reminder notification group in system settings so it can ring.",
+  "companionReminderTimePassed": "That time has already passed, so I didn't ring late.",
+  "companionReminderInvalidTime": "I didn't quite get that time. Tell me the date, time and time zone again?",
+  "companionReminderCancelUnknown": "Your request to cancel is saved. I haven't confirmed that this reminder has been removed.",
+  "companionReminderWhich": "Which one do you mean? Tap it in Errands.",
+  "companionReminderSyntax": "Tell me when, like “Remind me tomorrow at 08:00 to bring my ID”.",
+  "companionReminderSaveFailed": "That didn't save. What you wrote is still here. Try again?",
+  "companionReminderSettings": "Open system settings",
+  "companionReminderCheck": "Refresh",
+  "companionReminderUnknownNotification": "This reminder may have gone off already. I'm not sure.",
+  "companionReminderUnhandled": "I can't help with this part yet: {text}",
+  "companionReminderCancelSource": "Cancel the reminder to {text}",
+  "@companionReminderUnhandled": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "@companionReminderCancelSource": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReminderNotHere": "This one wasn't set on this phone, so I can't change or cancel it here.",
+  "companionReminderPlatformUnavailable": "I can't see your phone's reminders right now. Check back in a bit?",
+  "companionReminderPastRegistration": "It was set up before.",
+  "companionLookupAccepted": "Okay, I'll look it up and leave what I find in Errands.",
+  "companionLookupSyntax": "Which museum or library, and which day? Tell me its full name and the date.",
+  "companionLookupDateMissing": "Which day should I check? Give me a specific date.",
+  "companionLookupZoneMissing": "What time zone is it in? Tell me the date and time zone together.",
+  "companionLookupWhich": "Which lookup should I drop? Tap it in Errands.",
+  "companionLookupQueued": "I'm looking it up. One moment.",
+  "companionLookupDone": "Found it. Where I read it is below.",
+  "companionLookupPartial": "I found some of it, but I still can't say for sure about that day.",
+  "companionLookupFailed": "I couldn't find anything solid this time, so I can't say.",
+  "companionLookupUnknown": "I didn't get a clear answer this time. I won't look it up again for now.",
+  "companionLookupCancelled": "Okay, I won't look it up.",
+  "companionLookupCancelUnknown": "Your request to stop is saved. I haven't confirmed that the original lookup has stopped.",
+  "companionLookupUnavailable": "I can't reach anywhere to look this up right now, so no answer yet.",
+  "companionLookupDeadline": "The time we agreed on has passed, so I stopped here.",
+  "companionLookupInputLimit": "There's too much to read at once, so here's where I looked.",
+  "companionLookupQueryLong": "That name is a bit long. Is there a shorter name I won't mix up?",
+  "companionLookupAnswerIncomplete": "I found the pages but haven't pieced it together yet. Here's where I looked.",
+  "companionLookupNotHere": "This wasn't looked up on this phone, so I can only show you what I found.",
+  "companionLookupSources": "Where I looked",
+  "companionLookupSearchOnly": "Only saw the search snippet; didn't open the page",
+  "companionLookupNoTitle": "No title",
+  "companionLookupCancel": "Don't look it up",
+  "companionLookupSaveFailed": "That didn't go through. Try again in a bit?",
+  "companionLookupCancelSource": "Cancel the lookup for {name}",
+  "@companionLookupCancelSource": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionLookupObservedAt": "Read at {time}",
+  "@companionLookupObservedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "companionLookupViewSources": "See where I looked · {name}",
+  "@companionLookupViewSources": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNotesTitle": "Turn notes into a to-do list",
+  "companionNotesView": "Take a look",
+  "companionNotesSyntax": "Which day’s notes should I tidy, and keep going if you leave? Pick the folder next.",
+  "companionNotesDateMissing": "The date, time zone or deadline isn't clear yet. Tell me again?",
+  "companionNotesConnect": "Connect the computer with your notes first, then pick the folder.",
+  "companionNotesOriginalHost": "This lives on the computer you used before. Connect to it and I'll pick it back up.",
+  "companionNotesUnavailable": "This computer can't take this on right now.",
+  "companionNotesNoDirectory": "No folder picked yet, so I haven't started.",
+  "companionNotesChooseDirectory": "Pick the notes folder",
+  "companionNotesChooseOutput": "Pick where to save it",
+  "companionNotesKeepDirectory": "Same notes folder",
+  "companionNotesKeepOutput": "Same save folder",
+  "companionNotesWhich": "Which one should I drop? Tap it in Errands.",
+  "companionNotesQueued": "Got it. Waiting for the computer to pick it up.",
+  "companionNotesRunning": "The computer has accepted this task. The result isn't ready yet.",
+  "companionNotesDone": "Done. The to-do list is saved as a new file. Tap to read it.",
+  "companionNotesPartial": "It stopped partway. You can look at what’s there so far.",
+  "companionNotesFailed": "This one didn't work out.",
+  "companionNotesWaiting": "This can't continue yet. The request is still here.",
+  "companionNotesUnknown": "I'm not sure what's happening on the computer right now.",
+  "companionNotesCancelUnknown": "Your request to stop is saved, but I haven't confirmed that the computer has stopped. Files it already wrote will stay.",
+  "companionNotesCancelled": "Okay, I've stopped. Files already written are still there.",
+  "companionNotesPauseUnavailable": "I paused because I can’t tell if you’ve left yet. Want me to keep going in the background instead?",
+  "companionNotesOpportunityLost": "Missed the computer while it was offline, and you asked not to wait. Say the word if you still want it.",
+  "companionNotesDeadline": "The deadline we agreed on has passed, so I won't keep going.",
+  "companionNotesOriginalPending": "The computer got your change. Give it a moment to catch up.",
+  "companionNotesSaveFailed": "That didn't go through. It's still here. Try again in a bit?",
+  "companionNotesModifiedDay": "I’ll turn that day’s edited Markdown/text notes into a to-do page without touching the originals.",
+  "companionNotesNoInputs": "No notes in this folder changed that day, so there's no to-do list.",
+  "companionNotesOutputExists": "A file with that name already exists, so I left it alone. Pick a new name.",
+  "companionNotesFileCountLimit": "More than 20 notes match. That’s a lot. Try a smaller folder, or split it up?",
+  "companionNotesFileSizeLimit": "One note is over 64 KiB, too long for me. Narrow it down; I'd rather not read just half.",
+  "companionNotesTotalSizeLimit": "These notes add up to more than 256 KiB. Narrow it down, or split it up?",
+  "companionNotesModelLimit": "That's more than I can read at once. Narrow it down; I'd rather not read just half.",
+  "companionNotesPause": "Stop when I leave",
+  "companionNotesForegroundStart": "Continue here",
+  "companionNotesForegroundReady": "The computer works while you’re here and pauses when you leave; we’ll check in when you’re back.",
+  "companionNotesForegroundUnknown": "I haven't confirmed the computer's progress yet. Refresh to check.",
+  "companionNotesContinue": "Keep going after I leave",
+  "companionNotesAllowQueue": "If the computer is offline, wait for it",
+  "companionNotesNoQueue": "If the computer is offline, don't wait",
+  "companionNotesApproval": "The computer needs your okay to keep going.",
+  "companionNotesOpenFile": "Read the to-do list",
+  "companionNotesFileMissing": "I can't find this file anymore, and I didn't remake it.",
+  "companionNotesFileChanged": "This file was changed later; it's not what I wrote anymore.",
+  "companionNotesFileUnknown": "I can't open this file right now.",
+  "companionNotesCancel": "Don't do it",
+  "companionNotesEdit": "Change it",
+  "companionNotesDate": "Which day’s notes",
+  "companionNotesFilename": "New file name (.md or .txt)",
+  "companionNotesDeadlineField": "New deadline (leave blank to keep it)",
+  "companionNotesClearDeadline": "No deadline",
+  "companionNotesKeepDeadline": "Same deadline",
+  "companionNotesSourceDirectory": "Notes in: {path}",
+  "@companionNotesSourceDirectory": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNotesOutputDirectory": "Saved to: {path}",
+  "@companionNotesOutputDirectory": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNotesDue": "Done by {time}",
+  "@companionNotesDue": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNotesCancelSource": "Cancel the notes task for “{name}”",
+  "@companionNotesCancelSource": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNotesAmendSource": "Change the notes task: notes from {date}, save as “{name}”, deadline: {deadline}; {afterExit}; {queue}; {source}; {output}.",
+  "@companionNotesAmendSource": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "deadline": {
+        "type": "String"
+      },
+      "afterExit": {
+        "type": "String"
+      },
+      "queue": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      },
+      "output": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNotesRetry": "Let the computer keep going",
+  "companionNotesSubmitSaved": "Hand it to the computer now",
+  "companionNotesResendOriginal": "Hand it to the computer again",
+  "companionNotesResendCancel": "Tell the computer to stop again",
+  "companionNotesResendAmend": "Send the change to the computer again",
+  "companionMapChoose": "Which map app would you like to use?",
+  "companionMapSystemChoice": "Let me choose in the system",
+  "companionMapDone": "The address was handed to the map app.",
+  "companionMapUnknown": "Not sure if the map opened—won’t launch it again automatically.",
+  "companionMapCancelled": "Cancelled (if the map already opened, it stays open).",
+  "companionMapUnavailable": "Maps are unavailable right now. You can still copy the address.",
+  "companionMapNotHere": "Earlier record—copy the address or open it again anytime.",
+  "companionMapFailed": "The map did not open. The address is here to copy.",
+  "companionMapChoiceWaiting": "The app chooser opened; not sure which map got the address yet.",
+  "companionMapWaiting": "The map has not opened this time. The address is saved.",
+  "companionMapQueued": "The address is saved. The map has not opened yet.",
+  "companionMapSyntax": "Give one full address, e.g. 在地图打开「文华路 18 号东门」 (pick one if there are several).",
+  "companionMapWhich": "Which address? Pick it in Errands.",
+  "companionMapNoTarget": "No map was selected, so nothing has opened.",
+  "companionMapSaveFailed": "I could not confirm whether the map opened. I will not retry automatically.",
+  "companionMapTarget": "Selected map: {label}",
+  "@companionMapTarget": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "companionMapCopy": "Copy original address",
+  "companionMapView": "View address",
+  "companionMapReopen": "Open again",
+  "companionMapCancel": "Cancel this opening",
+  "companionMapReopenSource": "Open this address in a map again",
+  "companionMapCancelSource": "Cancel opening this address in a map",
+  "companionFindTitle": "Find drafts",
+  "companionFindSyntax": "Tell me which folder (top level only), the edit date, whether to run after you leave, and any deadline.",
+  "companionFindWhich": "Which search would you like to stop? You can select it in your tasks.",
+  "companionFindConnect": "No folder has been selected on this computer yet. Connect to it and choose one first.",
+  "companionFindSavedDirectory": "Choose a folder you used before",
+  "companionFindSeven": "Did you mean seven in the morning or evening?",
+  "companionFindMorningSeven": "07:00 in the morning",
+  "companionFindEveningSeven": "19:00 in the evening",
+  "companionFindDeadlineMissing": "The deadline is not settled yet, so this search has not started.",
+  "companionFindChooseDirectory": "Choose the “{name}” folder",
+  "@companionFindChooseDirectory": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionFindChooseAgain": "Choose another folder",
+  "companionFindKeepDirectory": "Keep the same folder",
+  "companionFindUnavailable": "This computer cannot find and open your drafts yet.",
+  "companionFindNoDirectory": "No folder has been selected, so this search has not started.",
+  "companionFindDone": "The search is finished. The results are below.",
+  "companionFindPartial": "I could not finish the whole search. Found drafts and unfinished areas are listed below.",
+  "companionFindFailed": "This search could not finish. The earlier record is still here.",
+  "companionFindWaiting": "The search cannot continue yet. You can check again later.",
+  "companionFindCancelled": "The search has stopped. The earlier results are still here.",
+  "companionFindCancelUnknown": "Your request to stop is saved, but I have not confirmed that the computer stopped. Earlier results remain.",
+  "companionFindCancel": "Stop searching",
+  "companionFindCancelSource": "Cancel this draft search",
+  "companionFindAmendSource": "Change this search: only {formats} files modified on {date} at this level. Deadline: {deadline}; {afterExit}; {queue}; {source}.",
+  "@companionFindAmendSource": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "formats": {
+        "type": "String"
+      },
+      "deadline": {
+        "type": "String"
+      },
+      "afterExit": {
+        "type": "String"
+      },
+      "queue": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "companionFindDate": "Draft modification date",
+  "companionFindScope": "Only {formats} files modified on this day at this level. Originals stay unchanged.",
+  "@companionFindScope": {
+    "placeholders": {
+      "formats": {
+        "type": "String"
+      }
+    }
+  },
+  "companionFindSourceDirectory": "Search folder: {path}",
+  "@companionFindSourceDirectory": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "companionFindReport": "Drafts found this time",
+  "companionFindPreviousReport": "Earlier search results",
+  "companionFindCoverage": "Checked {entries} entries, including {supported} in the selected formats, and found {matches} drafts matching the date.",
+  "@companionFindCoverage": {
+    "placeholders": {
+      "entries": {
+        "type": "String"
+      },
+      "supported": {
+        "type": "String"
+      },
+      "matches": {
+        "type": "String"
+      }
+    }
+  },
+  "companionFindEnumerationComplete": "Finished scanning file names at this level (files added mid-search may not appear).",
+  "companionFindEnumerationPartial": "Some areas have not been searched completely.",
+  "companionFindEntryLimit": "This search checks up to 200 entries. The remaining entries have not been checked.",
+  "companionFindCandidateLimit": "More than 20 drafts match the date. The first 20 are listed here.",
+  "companionFindEmpty": "No draft in the selected formats and date was found in the area searched.",
+  "companionFindGap": "This item still needs checking: {name}",
+  "@companionFindGap": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionFindModified": "Modified: {time}",
+  "@companionFindModified": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "companionFindWasOpenable": "This draft opened at the time. Opening it now will check whether it has changed.",
+  "companionFindWasUnreadable": "This draft could not be read at the time.",
+  "companionFindOpenSource": "Open this original",
+  "companionFindSourceOffline": "The list is still here. Connect to the original computer to open a draft.",
+  "companionFindSourceMissing": "This draft can no longer be found. The earlier search list is still here.",
+  "companionFindSourceChanged": "This draft has been replaced or modified. I cannot confirm it is still the same draft.",
+  "companionFindSourceUnreadable": "This draft could not be opened in full. It has not been replaced with a different file.",
+  "companionFindSourceUnknown": "This draft cannot be opened right now. Connect to the original computer and try again.",
+  "companionFindDeadline": "Deadline passed—no new search will start, and existing results stay.",
+  "companionFindOriginalPending": "The computer received the changes and still needs to confirm the original search.",
+  "companionFindUnknown": "I have not confirmed whether the computer received this search or how far it got.",
+  "companionCompareTitle": "Compare two drafts",
+  "companionCompareA": "A · earlier draft",
+  "companionCompareB": "B · later draft",
+  "companionCompareSyntax": "Pick A (older) and B (newer), plus whether to wait for the computer, continue after leaving, and any deadline.",
+  "companionCompareWhich": "Which comparison should stop? Open that task and choose Stop.",
+  "companionCompareDeadlineMissing": "The deadline is not clear yet. Please specify the date, time, and time zone.",
+  "companionCompareUnavailable": "This computer cannot compare two drafts yet.",
+  "companionCompareConnect": "Connect the original computer to pick A and B first (no cached picks offline yet).",
+  "companionCompareAmbiguousFile": "More than one selected draft has this name. Connect to the original computer to choose it again.",
+  "companionCompareNoInputs": "Both original drafts have not been selected, so this comparison has not started.",
+  "companionCompareOriginalHost": "The agreement and any existing result are kept. Connect the original computer to check again.",
+  "companionCompareSaveFailed": "The comparison could not be confirmed yet. Please check this task again later.",
+  "companionCompareSaved": "Choose a previously selected {side}",
+  "@companionCompareSaved": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareChooseDirectory": "Choose the folder containing {side}",
+  "@companionCompareChooseDirectory": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareFilename": "Enter the file name for {side}",
+  "@companionCompareFilename": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareFileLimit": "Enter the exact filename in that folder (Markdown/txt, ≤64 KiB each). Originals are never edited.",
+  "companionCompareFilenameMissing": "Enter a file name.",
+  "companionCompareQueued": "Both drafts are saved, waiting for the computer.",
+  "companionCompareRunning": "The computer has accepted this task. The comparison isn't ready yet.",
+  "companionCompareDone": "The comparison of the two drafts is ready.",
+  "companionComparePartial": "This comparison is only partly complete. Verified changes and remaining gaps are shown below.",
+  "companionCompareCancelled": "Further comparison has stopped. Any previous comparison is kept.",
+  "companionCompareCancelUnknown": "The stop request is saved, but the computer has not confirmed it yet. Existing results are kept.",
+  "companionCompareWaiting": "This comparison cannot continue yet. The original selections and agreement are kept.",
+  "companionCompareUnknown": "The computer’s progress is not clear yet. The comparison will not automatically restart.",
+  "companionCompareFailed": "The comparison could not be completed. This task did not edit the original files.",
+  "companionCompareDeadline": "The original deadline has passed. This comparison will not be moved to a later time.",
+  "companionCompareOriginalPending": "The change is saved, but the original comparison agreement still needs to be delivered.",
+  "companionCompareReport": "This comparison",
+  "companionCompareUnfinishedReport": "An unfinished comparison",
+  "companionComparePreviousReport": "Previous comparison",
+  "companionCompareUnread": "This draft has not been read completely.",
+  "companionCompareChanged": "This draft was read, but its original version could not be confirmed when the result was prepared.",
+  "companionCompareIncomplete": "Some parts are still unfinished. The verified text changes are kept.",
+  "companionCompareIdentical": "The two drafts read for this comparison contain no text changes.",
+  "companionCompareCoverage": "This comparison found {total} groups of text changes and shows {shown} of them.",
+  "@companionCompareCoverage": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareSourceOrder": "Verified changes in document order (rehearsal priorities not ranked yet).",
+  "companionCompareDifference": "Text change {number}",
+  "@companionCompareDifference": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareNoExcerpt": "There is no short source excerpt to show on this side.",
+  "companionCompareSuggestions": "Rehearsal suggestions",
+  "companionComparePractice": "Change {number}: {practice}",
+  "@companionComparePractice": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "practice": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareSuggestionsUnknown": "Rehearsal suggestions are still unconfirmed. Verified text changes are kept.",
+  "companionCompareSuggestionsMissing": "Rehearsal suggestions are not ready. Verified text changes are kept.",
+  "companionCompareParagraph": "Paragraph {range}",
+  "@companionCompareParagraph": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareBetween": "Between paragraphs {before} and {after}",
+  "@companionCompareBetween": {
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareAfter": "After paragraph {number}",
+  "@companionCompareAfter": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareBefore": "Before paragraph {number}",
+  "@companionCompareBefore": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareLines": "Near line {range}",
+  "@companionCompareLines": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareCancel": "Stop comparing",
+  "companionCompareCancelSource": "Cancel this comparison and keep any result already returned.",
+  "companionCompareAmendSource": "Change this comparison: {deadline}; {exit}; {queue}; {inputs}. Leave both original files unchanged.",
+  "@companionCompareAmendSource": {
+    "placeholders": {
+      "deadline": {
+        "type": "String"
+      },
+      "exit": {
+        "type": "String"
+      },
+      "queue": {
+        "type": "String"
+      },
+      "inputs": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareChooseAgain": "Choose A and B again",
+  "companionCompareKeepInputs": "Keep the originally selected A and B",
+  "companionCompareNewDeadline": "Uses your current local time zone; leave blank to keep the old deadline.",
+  "companionReceiptTitle": "Receipt table",
+  "companionReceiptSyntax": "Tell me the four receipts, new workbook name, and whether to continue after you leave. I never overwrite existing files.",
+  "companionReceiptUnavailable": "This computer cannot prepare this receipt table yet.",
+  "companionReceiptConnect": "Reconnect the original computer to pick all four receipts and the output folder—I won’t guess them.",
+  "companionReceiptWhich": "Which table should stop? Open that task and cancel it there.",
+  "companionReceiptSaveFailed": "This request has not been handed over successfully. Your words are kept for another try.",
+  "companionReceiptOriginalHost": "Reconnect the original computer to continue or check the result.",
+  "companionReceiptNoInputs": "The four receipts and output folder have not all been chosen. Nothing will be handed over yet.",
+  "companionReceiptInput": "Receipt {index}",
+  "@companionReceiptInput": {
+    "placeholders": {
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptSavedInput": "Choose a previously selected receipt for position {index}",
+  "@companionReceiptSavedInput": {
+    "placeholders": {
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptChooseDirectory": "Which folder contains receipt {index}?",
+  "@companionReceiptChooseDirectory": {
+    "placeholders": {
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptFilename": "Filename of receipt {index}",
+  "@companionReceiptFilename": {
+    "placeholders": {
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptFormats": "Reads {formats} up to 4 MiB each. Enter a filename inside the chosen folder.",
+  "@companionReceiptFormats": {
+    "placeholders": {
+      "formats": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptSavedOutput": "Which previously selected folder should hold the new workbook?",
+  "companionReceiptQueued": "Saved on the phone; not yet handed to the computer.",
+  "companionReceiptRunning": "The computer accepted the request; no workbook is ready yet.",
+  "companionReceiptDone": "The new workbook is ready and the requested fields are verified.",
+  "companionReceiptPartial": "The new workbook is ready, with the unverified fields noted in it.",
+  "companionReceiptCancelled": "No further work will be done. Any workbook already written remains.",
+  "companionReceiptFailed": "No new workbook could be delivered. The observations already made are kept below.",
+  "companionReceiptWaiting": "This task is waiting for what it needs; the workbook is not ready.",
+  "companionReceiptUnknown": "It is not yet clear whether the workbook was written. Check the original task before making another.",
+  "companionReceiptCancelUnknown": "Stop request saved; still checking with the computer whether a workbook was already written.",
+  "companionReceiptNoFields": "No verified fields found across the four receipts, so no empty workbook was created.",
+  "companionReceiptOutputExists": "That filename already exists—didn’t overwrite it. Give me a new name.",
+  "companionReceiptDeadline": "Deadline passed—no new work will start, and earlier results stay visible.",
+  "companionReceiptOriginalPending": "The computer has not received the complete original request and will not start the workbook yet.",
+  "companionReceiptReport": "Receipt fields observed",
+  "companionReceiptPreviousReport": "Earlier receipt observations",
+  "companionReceiptCoverage": "In this result, {count} of the four receipts have verified fields.",
+  "@companionReceiptCoverage": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptImageScope": "Read the PDF text layer only; dates or fields inside images remain unverified.",
+  "companionReceiptUnread": "This original has not been read completely.",
+  "companionReceiptParseFailed": "Text could not be fully extracted from this original.",
+  "companionReceiptChanged": "Couldn’t verify it’s still the original file, so this row stays unverified.",
+  "companionReceiptDate": "Date",
+  "companionReceiptItem": "Item",
+  "companionReceiptAmount": "Amount",
+  "companionReceiptUnverified": "Unverified: {reason}",
+  "@companionReceiptUnverified": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptFieldUnknown": "the original text does not establish this field",
+  "companionReceiptSourcePosition": "Lines {from}–{to}",
+  "@companionReceiptSourcePosition": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptPdfPosition": "Page {page}, extracted text lines {from}–{to}",
+  "@companionReceiptPdfPosition": {
+    "placeholders": {
+      "page": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptOpenWorkbook": "Open {name}",
+  "@companionReceiptOpenWorkbook": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptOpenFailed": "Can’t open that workbook right now. Its record is kept and it won’t be recreated automatically.",
+  "companionReceiptChooseAgain": "Choose the four receipts again",
+  "companionReceiptKeepInputs": "Keep the same four receipts",
+  "companionReceiptOutputName": "New workbook filename (.xlsx)",
+  "companionReceiptCancelSource": "Cancel this receipt task; stop unfinished work and keep any workbook already written.",
+  "companionReceiptAmendSource": "Amend this receipt task to create {name}; deadline: {deadline}; after leaving: {afterExit}; wait for computer: {queue}; originals: {inputs}; output folder: {output}.",
+  "@companionReceiptAmendSource": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "deadline": {
+        "type": "String"
+      },
+      "afterExit": {
+        "type": "String"
+      },
+      "queue": {
+        "type": "String"
+      },
+      "inputs": {
+        "type": "String"
+      },
+      "output": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptNoText": "No usable text layer was read. Fields in images remain unverified.",
+  "companionReceiptPassword": "The original requires a password and could not be read.",
+  "companionReceiptPdfUnavailable": "This computer cannot extract PDF text yet.",
+  "companionReceiptLimit": "The file exceeds this task’s size, page, or text limit.",
+  "companionReceiptDateUnknown": "A complete date could not be verified, or the date is ambiguous.",
+  "companionReceiptItemUnknown": "A clear item description could not be verified.",
+  "companionReceiptAmountUnknown": "The amount or currency could not be confirmed.",
+  "companionReceiptKeepOutput": "Keep the original output folder",
+  "companionReceiptPriorResult": "The workbook from the earlier agreement was found; the new agreement has not been completed.",
+  "companionLegacyConversation": "Earlier conversation (character not recorded)",
+  "companionScreen": "Watch the screen with me",
+  "companionScreenHint": "She watches along and chimes in when something catches her eye. Screenshots and screen text aren’t saved.",
+  "companionScreenSwitch": "Let her watch with you",
+  "companionScreenNeedsAccess": "Turn on phone control's accessibility service first, or let her record the screen",
+  "companionScreenAllowProjection": "Allow screen recording",
+  "companionScreenOpenAccessibility": "Turn on accessibility (recommended)",
+  "companionScreenOpenAccessibilityHint": "Reads the screen better and can see pictures",
+  "companionScreenMuted": "Quiet until {time}",
+  "@companionScreenMuted": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "companionScreenUnmute": "Resume now",
+  "companionScreenStatusOff": "Off",
+  "companionScreenStatusWatching": "Watching · {frequency}",
+  "@companionScreenStatusWatching": {
+    "placeholders": {
+      "frequency": {
+        "type": "String"
+      }
+    }
+  },
+  "companionScreenStatusBlind": "Can’t see the screen — tap to allow",
+  "companionScreenStatusAway": "Turn on “Stay with me” first",
+  "companionScreenVision": "Look at pictures too",
+  "companionScreenVisionHint": "Sends the picture, not just the text, to a model that can see images, with your last few messages so she can follow along. Checked for private content on the phone first; never saved.",
+  "companionScreenVisionTextOnly": "Text-only with this capture mode; images need accessibility capture plus on-device OCR.",
+  "companionScreenVisionModel": "Model for screen images",
+  "companionScreenMemory": "Remember what you watch together",
+  "companionScreenMemoryHint": "What you saw together, what she said and how you answered become shared memories and her diary",
+  "companionScreenMemoryNotSaved": "This choice was not saved and may go back after a restart",
+  "companionScreenVisionChoose": "Choose a model that accepts images",
+  "companionScreenVisionAvailable": "This model supports images—sent only when on-device OCR is on, never saved.",
+  "companionScreenVisionChecking": "Checking the selected model; text only for now",
+  "companionScreenVisionUnavailable": "This connection or model can't take images, so screen watching uses text",
+  "companionScreenFrequency": "How often she speaks",
+  "companionScreenQuiet": "Quiet",
+  "companionScreenQuietHint": "Rarely, only when it matters",
+  "companionScreenNormal": "Normal",
+  "companionScreenNormalHint": "A word when something catches her eye",
+  "companionScreenChatty": "Chatty",
+  "companionScreenChattyHint": "Talks with you more often",
+  "companionScreenLive": "Live",
+  "@companionScreenLive": {
+    "description": "Highest screen-watching frequency: she keeps watching and may speak several times a minute."
+  },
+  "companionScreenLiveHint": "Keeps watching and can speak several times a minute; costs the most",
+  "@companionScreenLiveHint": {
+    "description": "Subtitle of the Live frequency option."
+  },
+  "companionScreenPerHour": "Most lines an hour",
+  "@companionScreenPerHour": {
+    "description": "Caption above the choices for how many times an hour she may speak while watching the screen; quips count too."
+  },
+  "companionScreenPerHourNone": "No limit",
+  "@companionScreenPerHourNone": {
+    "description": "Default choice: no hourly limit on what she says while watching the screen."
+  },
+  "companionScreenPerHourCount": "{count}",
+  "@companionScreenPerHourCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companionScreenUsageAccess": "Let her know which app you're using",
+  "companionScreenUsageAccessHint": "Screen recording needs this to tell which app you’re in",
+  "companionScreenCost": "About ¥{amount} today",
+  "@companionScreenCost": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "companionScreenCostAtLeast": "At least ¥{amount} today",
+  "@companionScreenCostAtLeast": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNotices": "She keeps an eye on your notifications",
+  "companionNoticesHint": "When an app you pick gets a notification, she takes a look and only speaks up if it matters",
+  "companionNoticesNeedsAccess": "One more step: let DSH Go read notifications",
+  "companionNoticesAllow": "Allow",
+  "companionNoticesApps": "Apps she looks at",
+  "companionNoticesAppsEmpty": "Once this is on, apps that send you notifications show up here",
+  "companionNoticesAppCount": "{count, plural, =1{1 in the last 7 days} other{{count} in the last 7 days}}",
+  "@companionNoticesAppCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companionNoticesQuiet": "No notifications lately",
+  "companionNoticesToday": "{received} came in today · she spoke up {said, plural, =1{once} other{{said} times}}",
+  "@companionNoticesToday": {
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "said": {
+        "type": "int"
+      }
+    }
+  },
+  "companionNoticesFooter": "Sends notifications from selected apps only to her model (DeepSeek for now). Raw text isn’t saved—only her brief notes (deletable in Memories), plus local counts, usage, and dedup markers. Paused while locked.",
+  "companionNoticesFailed": "That didn't go through; try again",
+  "companionNoticeLevelOff": "Off",
+  "companionNoticeLevelOffHint": "She doesn't read this app's notifications",
+  "companionNoticeLevelGlance": "Glance",
+  "companionNoticeLevelGlanceHint": "Only to decide whether to tell you; forgotten right after",
+  "companionNoticeLevelRemember": "Remember",
+  "companionNoticeLevelRememberHint": "News worth keeping, she notes down",
+  "companionMemoryAll": "All",
+  "companionMemoryFromNotices": "From notifications",
+  "companionMemoryNoticesClear": "Clear all",
+  "companionMemoryNoticesClearTitle": "Forget what she saw in notifications?",
+  "companionMemoryNoticesClearBody": "Every note she made from notifications is deleted, and the same things won't be noted again.",
+  "companionPanelCompany": "Company",
+  "companionPanelHer": "Her",
+  "companionPanelTalk": "Conversation",
+  "companionPanelMore": "More",
+  "companionDrawerHere": "Always here",
+  "companionDrawerRoom": "Companion room",
+  "companionTabRoom": "Room",
+  "companionTabMemory": "Memories",
+  "companionTabTasks": "Errands",
+  "companionTabHer": "Her",
+  "companionDrawerReminderToday": "Reminder at {time}",
+  "@companionDrawerReminderToday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "companionDrawerReminderTomorrow": "Tomorrow {time}",
+  "@companionDrawerReminderTomorrow": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "companionDrawerReminderLater": "Reminder {date}",
+  "@companionDrawerReminderLater": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "companionRawEraseAsk": "Erase the original words too — “{quote}”? It can't be undone.",
+  "@companionRawEraseAsk": {
+    "placeholders": {
+      "quote": {
+        "type": "String"
+      }
+    }
+  },
+  "companionRawEraseAskMany": "Erase the original words too — “{quote}” and {count} lines in all? It can't be undone.",
+  "@companionRawEraseAskMany": {
+    "placeholders": {
+      "quote": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companionRawEraseYes": "Erase",
+  "companionRawEraseNo": "Keep",
+  "companionRawErased": "Done, the original words are gone too.",
+  "companionRawKept": "Okay, the original words stay.",
+  "companionRawEraseGone": "Too late this time; the original words are still here.",
+  "@companionShakeDizzy": {
+    "description": "What she says when the phone is shaken, for any character."
+  },
+  "companionSetupWorkshop": "Find one in the Workshop",
+  "@companionSetupWorkshop": {
+    "description": "On the companion setup screen: open the Workshop on its companions to download one."
+  },
+  "companionRosterTitle": "Companions",
+  "companionRosterHere": "In the room",
+  "companionRosterAdd": "Add a companion",
+  "companionRosterBring": "Bring her into the room",
+  "companionRosterRemove": "Remove from this phone",
+  "companionRosterRemoveConfirm": "Remove “{name}” from this phone? Her files are deleted; memories and reminders stay.",
+  "@companionRosterTitle": {
+    "description": "Her page's group listing every companion installed on the phone."
+  },
+  "@companionRosterHere": {
+    "description": "Under the companion who is in the room now."
+  },
+  "@companionRosterAdd": {
+    "description": "Row that adds another companion (from a file or the Workshop)."
+  },
+  "@companionRosterBring": {
+    "description": "Switch to this companion: she moves into the room, the current one is kept."
+  },
+  "@companionRosterRemove": {
+    "description": "Delete a kept (not active) companion from the phone."
+  },
+  "@companionRosterRemoveConfirm": {
+    "description": "Confirmation before deleting a kept companion.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionMemoryPaused": "She can’t save new memories on her own right now",
+  "companionMemoryPausedKey": "Light mode needs a model key on this phone first",
+  "companionMemoryPausedModel": "Her conversation has no model yet",
+  "companionMemoryPausedTools": "This model can’t use memory tools—try another",
+  "companionMemoryPausedHost": "Can’t reach the host; once it’s back, she’ll catch up the next time you talk",
+  "companionFloatSetup": "Open her room to finish setting her up.",
+  "companionFloatNotReady": "She isn’t ready yet—open her room.",
+  "companionFloatCheckTurn": "That didn’t go through—open her room to see this turn.",
+  "companionFloatFailed": "This turn didn’t finish. Open her room to see where it stopped.",
+  "companionScreenVisionFailed": "Pictures failed a few times: a failed glance falls back to text, and pictures are tried again next time",
+  "companionAppearanceTitle": "Room appearance",
+  "companionAppearanceSubtitle": "Accent color, brightness, and backdrop",
+  "companionAppearanceTheme": "Accent color",
+  "companionAppearanceFollowApp": "Match app",
+  "companionAppearanceBrightness": "Brightness",
+  "companionAppearanceBackdrop": "Room backdrop",
+  "companionBackdropTheme": "Ambient glow",
+  "companionBackdropWater": "Ocean scene",
+  "companionBackdropScene": "Curated scenes",
+  "companionBackdropImage": "Custom image",
+  "companionSceneAurora": "Aurora night",
+  "companionSceneSunset": "Warm dusk",
+  "companionSceneForest": "Misty pines",
+  "companionSceneSakura": "Sakura moon",
+  "companionBackdropPickImage": "Choose image",
+  "companionBackdropChangeImage": "Change image",
+  "companionBackdropClearImage": "Remove image",
+  "companionBackdropBlur": "Backdrop blur",
+  "companionBackdropDim": "Backdrop scrim",
+  "companionBackdropImageFailed": "Couldn’t load that image. Try another file.",
+  "companionAppearanceReset": "Reset defaults",
+  "companionSpeechPullHint": "Pull down for history",
+  "companionBindSessionTitle": "Bind existing chat",
+  "companionBindSessionHint": "Switch back to an earlier companion chat on this host",
+  "companionBindSessionSheetHint": "Shows earlier companion chats on this host, including archived ones.",
+  "companionBindSessionDisconnected": "Not connected to a host right now. Connect first to pick a chat.",
+  "companionBindSessionLoading": "Looking for companion chats…",
+  "companionBindSessionEmpty": "No other companion chats are available to bind on this host.",
+  "companionBindSessionLoadFailed": "Couldn’t load the host’s chats right now. Try again later.",
+  "companionBindSessionCurrent": "Current",
+  "companionBindSessionArchived": "Archived",
+  "companionBindSessionConfirmTitle": "Bind this chat?",
+  "companionBindSessionConfirmBody": "Her room will switch to “{title}” and archive the current room chat on the host. If you asked her to forget something earlier, anything already written in the older chat stays there.",
+  "@companionBindSessionConfirmBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "companionBindSessionConfirmAction": "Bind",
+  "companionBindSessionDone": "Switched back to that chat.",
+  "companionBindSessionUnsupported": "This host engine is too old to rebind an existing chat. Update the host first.",
+  "companionBindSessionInUse": "That chat is already bound to another companion.",
+  "companionBindSessionFailed": "Couldn’t bind that chat. Try again later."
+}

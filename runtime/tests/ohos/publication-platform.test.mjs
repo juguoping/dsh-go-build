@@ -1,0 +1,190 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import fs, { mkdir, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { syncBuiltinESMExports } from 'node:module';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, beforeEach, test } from 'node:test';
+import { loadInternals } from './load-internals.mjs';
+
+const attachment = await loadInternals('@deepseek-ai/dsh-attachment-local', ['publishImmutableAlias', 'publishStagedObject', 'saveFileStreamVerbatim']);
+const session = await loadInternals('@deepseek-ai/dsh-session-persistence-jsonl', ['publishCurrentExclusive', 'SessionWriteLease']);
+const hash = (data) => createHash('sha256').update(data).digest('hex');
+let directory;
+let root;
+
+beforeEach(async () => {
+  assert.equal(process.platform, 'linux', 'Linux control suite; do not enable the OHOS simulator');
+  directory = await mkdtemp(join(tmpdir(), 'dsh-ohos-control-'));
+  root = join(directory, 'home', 'attachments', 'v1');
+  await mkdir(root, { recursive: true });
+});
+
+afterEach(async () => {
+  await rm(directory, { recursive: true, force: true });
+});
+
+test('Linux attachment alias still publishes the source inode with a real hard link', async () => {
+  const source = join(root, 'object');
+  const target = join(root, 'alias');
+  await writeFile(source, 'content');
+  await attachment.publishImmutableAlias(root, source, target, hash('content'));
+  assert.equal((await stat(source)).ino, (await stat(target)).ino);
+});
+
+test('Linux staged attachments retain hard-link identity after stage removal', async () => {
+  const source = join(root, 'stage');
+  const target = join(root, 'object');
+  await writeFile(source, 'content');
+  const before = await stat(source);
+  await attachment.publishStagedObject(root, target, { path: source, boundary: directory, sha256: hash('content') });
+  assert.equal((await stat(target)).ino, before.ino);
+  await assert.rejects(stat(source), { code: 'ENOENT' });
+});
+
+// Inject the device's denied ancestor open in the real patched upload path.
+// This is deterministic even when the Linux test runner has root DAC privileges.
+for (const mode of ['openharmony', 'unmatched-home', 'linux']) {
+  test(`${mode} attachment upload respects only its own durable boundary`, async t => {
+    const outside = join(directory, 'system-parent');
+    const boundary = join(outside, 'root');
+    const durableHome = join(boundary, '.dsh');
+    const home = mode === 'unmatched-home' ? join(outside, 'root-other', '.dsh') : durableHome;
+    const attachmentRoot = join(home, 'attachments', 'v1');
+    await mkdir(home, { recursive: true });
+    const key = Symbol.for('dsh.go.ohos.publication');
+    const previous = Object.getOwnPropertyDescriptor(globalThis, key);
+    const platform = Object.getOwnPropertyDescriptor(process, 'platform');
+    t.after(() => {
+      t.mock.restoreAll();
+      syncBuiltinESMExports();
+      Object.defineProperty(process, 'platform', platform);
+      if (previous) Object.defineProperty(globalThis, key, previous);
+      else delete globalThis[key];
+    });
+    if (mode !== 'linux') Object.defineProperty(process, 'platform', { value: 'openharmony' });
+    // This seam represents the preload authority; publication-startup.py checks
+    // the actual preload's admission, exact matching and environment snapshot.
+    globalThis[key] = {
+      protocolVersion: 1,
+      attachmentHomeBoundary: path => path === durableHome ? boundary : undefined,
+      publish: fs.link,
+    };
+    const outsideError = Object.assign(new Error('system ancestor cannot be opened'), { code: 'EACCES' });
+    const insideError = Object.assign(new Error('private root sync failed'), { code: 'EIO' });
+    const opened = [], synced = [];
+    const realOpen = fs.open;
+    let failPrivateSync = true;
+    t.mock.method(fs, 'open', async (path, ...args) => {
+      opened.push(path);
+      if (path === outside) throw outsideError;
+      const handle = await realOpen(path, ...args);
+      if (path === boundary) {
+        const realSync = handle.sync.bind(handle);
+        handle.sync = async () => {
+          if (mode === 'openharmony' && failPrivateSync) throw insideError;
+          await realSync();
+          synced.push(path);
+        };
+      }
+      return handle;
+    });
+    syncBuiltinESMExports();
+    const content = Buffer.from('first attachment content');
+    const save = () => attachment.saveFileStreamVerbatim(attachmentRoot, { data: [content], name: 'sample.txt' });
+    // 0.3 establishes the durable home before the staging writer's error wrapper.
+    await assert.rejects(save(), error => error === (mode === 'openharmony' ? insideError : outsideError));
+    await assert.rejects(stat(join(home, 'attachments')), { code: 'ENOENT' });
+    if (mode !== 'openharmony') {
+      assert.equal(opened.at(-1), outside);
+      return;
+    }
+    // A genuine sandbox I/O error must not mark the directory as durable or
+    // acknowledge a reference; a later successful barrier can retry the save.
+    failPrivateSync = false;
+    const ref = await save();
+    assert.equal(ref.attachmentId, 'sha256:' + hash(content));
+    assert.deepEqual(await readFile(join(attachmentRoot, 'files', hash(content).slice(0, 2), hash(content), ref.name)), content);
+    assert.deepEqual(synced, [boundary]);
+    assert(!opened.includes(outside));
+  });
+}
+
+// Off OpenHarmony a refused link takes the common chain's rename under the
+// migration lease (jsonl-migration-link-fallback.diff); it is never a copy.
+for (const platform of ['linux', 'android']) {
+  test(`${platform} migration never converts EACCES into a copy`, async () => {
+    const failure = Object.assign(new Error('link denied'), { code: 'EACCES' });
+    const renamed = [];
+    const published = await session.publishCurrentExclusive('source', 'dir/target', {
+      platform,
+      fs: {
+        link: async () => { throw failure; },
+        lstat: async () => { throw Object.assign(new Error('absent'), { code: 'ENOENT' }); },
+        rename: async (from, to) => { renamed.push([from, to]); },
+        open: async (path, flags) => {
+          assert.deepEqual([path, flags], ['dir', 'r'], 'only the directory sync opens anything');
+          return { sync: async () => {}, close: async () => {} };
+        },
+      },
+    });
+    assert.equal(published, true);
+    assert.deepEqual(renamed, [['source', 'dir/target']]);
+  });
+}
+
+test('OpenHarmony migration keeps a refused publication as the error', async (t) => {
+  const failure = Object.assign(new Error('publication denied'), { code: 'EACCES' });
+  const key = Symbol.for('dsh.go.ohos.publication');
+  const previous = globalThis[key];
+  globalThis[key] = { protocolVersion: 1, publish: async () => { throw failure; } };
+  t.after(() => { globalThis[key] = previous; });
+  await assert.rejects(session.publishCurrentExclusive('source', 'dir/target', {
+    platform: 'openharmony',
+    fs: {
+      lstat: async () => { assert.fail('OpenHarmony never falls back to rename'); },
+      rename: async () => { assert.fail('OpenHarmony never falls back to rename'); },
+    },
+  }), (error) => error === failure);
+});
+
+test('Linux session materialization still publishes its synced staging inode', async () => {
+  const storage = Object.create(session.JsonlSessionPersistence.prototype);
+  storage.root = join(directory, 'sessions');
+  let staged;
+  storage.writeSyncedTempFile = async (...args) => {
+    const path = await session.JsonlSessionPersistence.prototype.writeSyncedTempFile.call(storage, ...args);
+    staged = await stat(path);
+    return path;
+  };
+  const project = join(storage.root, 'project');
+  const dir = join(project, 'session');
+  const path = join(dir, 'session.v4.jsonl');
+  await storage.materializePosix(project, dir, path, 'id', Buffer.from('content'));
+  assert.equal((await stat(path)).ino, staged.ino);
+  assert.equal(await readFile(path, 'utf8'), 'content');
+});
+
+test('Linux session leases retain their original native flock path', async () => {
+  const lease = await session.SessionWriteLease.acquire(join(directory, 'lease'), 'id');
+  try {
+    await assert.rejects(session.SessionWriteLease.acquire(join(directory, 'lease'), 'id'), { name: 'SessionAlreadyOwnedError' });
+    const child = spawnSync(process.execPath, ['--jitless', '--input-type=module', '-e', `
+      import { open } from 'node:fs/promises';
+      import { createRequire } from 'node:module';
+      import { pathToFileURL } from 'node:url';
+      const require = createRequire(process.env.DSH_TEST_PREFIX + '/package.json');
+      const { tryLockExclusive } = await import(pathToFileURL(require.resolve('@deepseek-ai/node-addon-system/flock')));
+      const handle = await open(process.argv[1], 'a+');
+      try { await tryLockExclusive(handle.fd); process.exitCode = 1; }
+      catch (error) { if (!['EAGAIN', 'EWOULDBLOCK'].includes(error.code)) throw error; }
+      finally { await handle.close(); }
+    `, join(directory, 'lease', 'session.lock')], { encoding: 'utf8', timeout: 5000 });
+    assert.equal(child.status, 0, child.error?.message ?? child.stderr);
+  } finally {
+    await lease.release();
+  }
+  const next = await session.SessionWriteLease.acquire(join(directory, 'lease'), 'id');
+  await next.release();
+});

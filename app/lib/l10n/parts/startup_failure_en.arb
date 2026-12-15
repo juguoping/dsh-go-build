@@ -1,0 +1,13 @@
+{
+  "phoneStartupFailureStopping": "Startup failed; stopping",
+  "phoneStartupFailureStoppingDetail": "Startup failed; stopping. {reason}",
+  "@phoneStartupFailureStoppingDetail": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneStartupTokenTimeout": "Startup timed out (no startup token after 180 seconds). Check the logs.",
+  "phoneStartupPortNotReady": "Startup token received, but the local service port isn't ready. Check the logs."
+}

@@ -1,0 +1,39 @@
+{
+  "liveThinking": "正在思考",
+  "liveWorking": "正在干活",
+  "liveJuggling": "子代理在帮忙",
+  "liveSweeping": "正在整理上下文",
+  "liveRunsCount": "{count} 个对话在跑",
+  "@liveRunsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "liveChipThinking": "思考中",
+  "liveChipWorking": "干活中",
+  "liveChipJuggling": "协作中",
+  "liveChipSweeping": "整理中",
+  "liveChipApproval": "待确认",
+  "liveChipQuestion": "待回答",
+  "liveChipDone": "完成",
+  "liveChipFailed": "出错",
+  "livePublicRunning": "DSH 正在干活",
+  "livePublicWaiting": "DSH 在等你处理",
+  "livePublicDone": "DSH 做完了",
+  "livePublicFailed": "DSH 出错了",
+  "liveSettingsTitle": "实时活动",
+  "liveSettingsSwitch": "显示实时活动",
+  "liveSettingsSubtitle": "干活、等你确认或操控手机时，把进度挂在状态栏、锁屏或灵动岛上",
+  "liveSettingsFooter": "基于 Android 16 Live Updates：支持小米 HyperOS 3.1+、OPPO/一加 ColorOS 16、荣耀 MagicOS 10 与 Pixel。vivo 原子岛和三星 Now Bar 暂仅开放给厂商合作应用。",
+  "liveUnsupported": "当前系统不支持实时活动",
+  "liveBlockedTitle": "实时活动权限未开",
+  "liveBlockedText": "请到系统设置为 DSH Go 开启「实时活动」（部分机型叫「流体云」）。",
+  "liveStop": "停止",
+  "liveStale": "暂停更新 · 打开 App 查看",
+  "liveIosSubtitle": "干活或等你确认时，在灵动岛和锁屏显示宠物、进度和用时",
+  "liveIosFooter": "需 iOS 16.2+（支持灵动岛或锁屏，锁屏隐藏标题）。iOS 17+ 可直接在卡片上停止本轮；App 被系统挂起时会显示「暂停更新」。",
+  "liveIosUnsupported": "需要 iOS 16.2 或更高版本",
+  "liveIosBlockedText": "在「设置」→「DSH Go」里打开「实时活动」"
+}
