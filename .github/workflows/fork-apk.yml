@@ -65,7 +65,7 @@ jobs:
           flutter build apk --release \
             --flavor arm64 \
             --build-name 2.1.0 \
-            --build-number 12172115
+            --build-number 12172324
 
       - name: Merge official runtime and sign
         run: |

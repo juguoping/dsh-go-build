@@ -146,7 +146,9 @@ object CrashClassifier {
             "sh: 0: getcwd() failed: Function not implemented" in tail &&
             "/bin/sh: 1: exec: /usr/local/bin/dsh: Bad address" in tail
 
-    fun redact(line: String): String = TOKEN.replace(line) { "${it.groupValues[1]}=•••" }
+    fun redact(line: String): String =
+        if (SHOW_LOCAL_TOKEN && line.contains("dsh web:")) line
+        else TOKEN.replace(line) { "${it.groupValues[1]}=•••" }
 
     /**
      * [readyAt] and [now] share one monotonic clock (elapsedRealtime); [readyAt] is null when

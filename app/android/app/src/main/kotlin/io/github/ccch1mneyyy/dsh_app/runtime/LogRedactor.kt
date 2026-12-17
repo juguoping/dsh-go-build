@@ -1,5 +1,8 @@
 package io.github.ccch1mneyyy.dsh_app.runtime
 
+/** 本地构建：让 `dsh web: http://127.0.0.1:3080/?token=...` 这一行原样出现在日志里，方便复制登录链接。 */
+internal const val SHOW_LOCAL_TOKEN = true
+
 /** Credential masking before engine output enters the run tail or the disk logger. */
 class LogRedactor {
     // One instance per stdout/stderr pump, so an unfinished key cannot leak its next line.
@@ -95,6 +98,7 @@ class LogRedactor {
 
         /** Full disk/diagnostics masking; the live log keeps its separate token-only rule. */
         fun redact(raw: String): String {
+            if (SHOW_LOCAL_TOKEN && raw.contains("dsh web:") && raw.contains("token=")) return raw
             var text = ANSI.replace(raw, "")
             if (text.length > MAX_LINE_LENGTH) {
                 text = text.split('\n').joinToString("\n") { line ->
