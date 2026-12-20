@@ -1,0 +1,142 @@
+--- a/src/Utils.js
++++ b/src/Utils.js
+@@ -1,5 +1,6 @@
+ import { Codepoint } from './Codepoint'
+ import { Unicode } from './Unicode'
++import { isUnicodeWord } from './UnicodeGroups'
+ /**
+  * Various constants and helper utilities.
+  */
+@@ -104,17 +105,8 @@
+     return String.fromCodePoint(r)
+   }
+ 
+-  // isWordRune reports whether r is consider a ``word character''
+-  // during the evaluation of the \b and \B zero-width assertions.
+-  // These assertions are ASCII-only: the word characters are [A-Za-z0-9_].
+-  static isWordRune(r) {
+-    return (
+-      (Codepoint.CODES.get('a') <= r && r <= Codepoint.CODES.get('z')) ||
+-      (Codepoint.CODES.get('A') <= r && r <= Codepoint.CODES.get('Z')) ||
+-      (Codepoint.CODES.get('0') <= r && r <= Codepoint.CODES.get('9')) ||
+-      r === Codepoint.CODES.get('_')
+-    )
+-  }
++  // OHOS rg: Unicode 16 boundary classification agrees with PERL_GROUPS.
++  static isWordRune(r) { return isUnicodeWord(r) }
+ 
+   // emptyOpContext returns the zero-width assertions satisfied at the position
+   // between the runes r1 and r2, a bitmask of EMPTY_* flags.
+--- a/src/MachineInput.js
++++ b/src/MachineInput.js
+@@ -41,6 +41,8 @@
+       return MachineInputBase.EOF()
+     }
+     let x = this.bytes[i++] & 255
++    // A continuation byte is not a Unicode scalar start, but empty byte matches remain legal.
++    if ((x & 192) === 128) return (0x110000 << 3) | 1
+     if ((x & 128) === 0) {
+       return (x << 3) | 1
+     } else if ((x & 224) === 192) {
+@@ -81,6 +83,8 @@
+   // Returns a bitmask of EMPTY_* flags.
+   context(pos) {
+     pos += this.start
++    // Neither Unicode boundary assertion is true inside a UTF-8 scalar.
++    if (pos < this.end && (this.bytes[pos] & 192) === 128) return 0
+     let r1 = -1
+     if (pos > this.start && pos <= this.end) {
+       let start = pos - 1
+--- a/src/Machine.js
++++ b/src/Machine.js
+@@ -290,10 +290,10 @@
+           add = c === i.runes[0]
+           break
+         case Inst.RUNE_ANY:
+-          add = true
++          add = c >= 0 && c <= 0x10ffff
+           break
+         case Inst.RUNE_ANY_NOT_NL:
+-          add = c !== Codepoint.CODES.get('\n')
++          add = c >= 0 && c <= 0x10ffff && c !== Codepoint.CODES.get('\n')
+           break
+         default:
+           throw new Error('bad inst')
+--- a/src/Parser.js
++++ b/src/Parser.js
+@@ -3,7 +3,8 @@
+ import { Unicode } from './Unicode'
+ import { UnicodeTables } from './UnicodeTables'
+ import { UnicodeRangeTable } from './UnicodeRangeTable'
+-import { PERL_GROUPS, POSIX_GROUPS } from './CharGroup'
++import { POSIX_GROUPS } from './CharGroup'
++import { PERL_GROUPS } from './UnicodeGroups'
+ import { Utils } from './Utils'
+ import { CharClass } from './CharClass'
+ import { RE2JSSyntaxException } from './exceptions'
+@@ -111,6 +112,8 @@
+ 
+   // Parse errors
+   static ERR_INVALID_CHAR_RANGE = 'invalid character class range'
++  static ERR_UNSUPPORTED_CLASS_SET = 'unsupported character class set syntax'
+   static ERR_INVALID_ESCAPE = 'invalid escape sequence'
++  static ERR_UNSUPPORTED_WORD_BOUNDARY = 'unsupported directional word boundary'
+   static ERR_INVALID_NAMED_CAPTURE = 'invalid named capture'
+   static ERR_INVALID_PERL_OP = 'invalid or unsupported Perl syntax'
+@@ -472,6 +475,9 @@
+         }
+         return x * 16 + y
+       }
++      case Codepoint.CODES.get('<'):
++      case Codepoint.CODES.get('>'):
++        throw new RE2JSSyntaxException(Parser.ERR_UNSUPPORTED_WORD_BOUNDARY, t.from(startPos))
+       case Codepoint.CODES.get('a'):
+         return Codepoint.CODES.get('\x07')
+       case Codepoint.CODES.get('f'):
+@@ -1400,6 +1406,11 @@
+                   this.op(Regexp.Op.BEGIN_TEXT)
+                   break bigswitch
+                 case Codepoint.CODES.get('b'):
++                  // Rust names directional assertions here; numeric repeats still follow the normal path.
++                  if (t.lookingAt('{start}') || t.lookingAt('{end}') ||
++                      t.lookingAt('{start-half}') || t.lookingAt('{end-half}')) {
++                    throw new RE2JSSyntaxException(Parser.ERR_UNSUPPORTED_WORD_BOUNDARY, '\\b' + t.rest())
++                  }
+                   this.op(Regexp.Op.WORD_BOUNDARY)
+                   break bigswitch
+                 case Codepoint.CODES.get('B'):
+@@ -1821,6 +1832,12 @@
+     }
+ 
+     let first = true // ']' and '-' are okay as first char in class
++    // Rust treats every leading hyphen as a literal, before set operators.
++    while (t.more() && t.lookingAt('-')) {
++      cc.appendRange(Codepoint.CODES.get('-'), Codepoint.CODES.get('-'))
++      t.skip(1)
++      first = false
++    }
+     while (!t.more() || t.peek() !== Codepoint.CODES.get(']') || first) {
+       // POSIX: - is only okay unescaped as first or last in class.
+       // Perl: - is okay anywhere.
+@@ -1842,6 +1859,11 @@
+         t.rewindTo(beforePos)
+       }
+ 
++      // Rust set operators cannot be interpreted as RE2 literal class members.
++      if (t.lookingAt('[') || t.lookingAt('&&') || t.lookingAt('--') || t.lookingAt('~~')) {
++        throw new RE2JSSyntaxException(Parser.ERR_UNSUPPORTED_CLASS_SET, t.rest())
++      }
++
+       // Look for Unicode character group like \p{Han}.
+       if (this.parseUnicodeClass(t, cc)) {
+         continue
+@@ -1856,6 +1878,9 @@
+       // Single character or simple range.
+       const lo = Parser.parseClassChar(t, startPos)
+       let hi = lo
++      if (t.lookingAt('--')) {
++        throw new RE2JSSyntaxException(Parser.ERR_UNSUPPORTED_CLASS_SET, t.rest())
++      }
+       if (t.more() && t.lookingAt('-')) {
+         t.skip(1)
+         if (t.more() && t.lookingAt(']')) {

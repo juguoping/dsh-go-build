@@ -1,0 +1,151 @@
+{
+  "marketDisclaimerTitle": "插件市场风险提示与免责声明",
+  "marketDisclaimerBody": "第三方插件由各自的开发者提交和维护。收录、上架或通过自动检查不代表 DSH Go 官方推荐，也不保证插件的安全性、隐私保护或兼容性。插件内的外部链接、推广及付费服务不是 DSH Go 官方服务。\n\n插件可能联网、加载远程内容，或在其运行权限范围内读取、修改或传输数据。安装或更新前，请核对开发者、插件来源、所需权限和隐私说明。不要向不可信的插件提供密码、API 密钥或其他敏感信息，也不要通过不明链接登录或付款。\n\n第三方开发者依法对其插件及服务承担相应责任。本声明不限制用户依法享有的权利，也不免除 DSH Go 依法应承担的责任。发现异常时，请停用插件并通过项目反馈渠道提交插件名称、版本和问题描述。请勿附带密钥或未脱敏的日志。",
+  "marketDisclaimerLeave": "暂不进入",
+  "marketDisclaimerAccept": "我已阅读，进入市场",
+  "marketSectionOfficial": "官方",
+  "marketSectionAdapted": "适配 DSH Go",
+  "marketSectionAll": "全部",
+  "marketSectionLoading": "正在载入…",
+  "marketSectionFailed": "官方目录没打开",
+  "marketSectionEmpty": "暂无",
+  "marketTierOfficial": "官方",
+  "marketTierAdapted": "适配 DSH Go",
+  "marketRiskMedium": "中风险",
+  "marketRiskHigh": "高风险",
+  "marketFlagInstallScripts": "安装时运行脚本",
+  "marketFlagInstallScriptsBody": "安装时会自动运行包里的脚本（preinstall、install 或 postinstall）",
+  "marketFlagNativeCode": "含原生程序",
+  "marketFlagNativeCodeBody": "包里有编译好的原生程序（.node、binding.gyp 或二进制文件），没法直接阅读",
+  "marketFlagShell": "执行命令",
+  "marketFlagShellBody": "代码里会调用系统命令（child_process）",
+  "marketFlagNetwork": "联网",
+  "marketFlagNetworkBody": "代码里会发起网络请求（fetch、http、WebSocket）",
+  "marketFlagFilesystem": "写工作区外的文件",
+  "marketFlagFilesystemBody": "会写入工作区以外的路径",
+  "marketFlagObfuscated": "代码难以审阅",
+  "marketFlagObfuscatedBody": "有压缩或混淆过的大文件，看不出它做什么",
+  "marketFlagNotAdapted": "未适配 DSH Go",
+  "marketFlagNotAdaptedBody": "没有声明 DSH Go 原生协议，在 App 里没有原生界面",
+  "marketFlagOtherBody": "自动检查报告的其他特征",
+  "marketChecksTitle": "自动检查",
+  "marketChecksClean": "没有发现风险特征",
+  "marketChecksNote": "自动检查发现的特征，不代表插件有恶意",
+  "marketCheckedOn": "检查于 {date}",
+  "@marketCheckedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "marketScreenshot": "截图 {index}",
+  "@marketScreenshot": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "marketRiskConfirmTitle": "「{name}」有风险特征",
+  "@marketRiskConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "marketRiskConfirmAction": "仍然安装",
+  "marketPinnedVersion": "锁定版本",
+  "marketRequiresApp": "需要 DSH Go",
+  "marketNeedsApp": "需要 DSH Go {version} 或更高版本",
+  "@marketNeedsApp": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "marketUpdateAvailable": "有更新",
+  "marketBlockedTitle": "这个版本已下架",
+  "marketBlockedMessage": "已安装的 {version} 已从插件市场下架，建议卸载",
+  "@marketBlockedMessage": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "marketBlockedRow": "此版本已下架，建议卸载",
+  "marketBlockedBadge": "已下架",
+  "marketVerifying": "正在核对版本…",
+  "marketMismatchTitle": "版本校验不一致",
+  "marketMismatchMessage": "npm 上的 {version} 和插件市场检查过的不是同一个包，已停止安装",
+  "@marketMismatchMessage": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "marketSubmit": "提交插件",
+  "marketSubmitHint": "在 GitHub 提交，通过自动检查即上架",
+  "marketLinkNotFound": "插件市场里没有 {name}",
+  "@marketLinkNotFound": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "marketVerificationUnavailableTitle": "暂时无法核对版本",
+  "marketVerificationUnavailableBody": "没能取得 npm 的版本校验信息，尚未开始安装。请检查网络后重试。",
+  "marketCombinedCount": "{count} 个插件",
+  "@marketCombinedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "marketViewOfficial": "DSH Go 市场",
+  "marketViewCommunity": "社区目录",
+  "marketAllCategories": "全部分类",
+  "marketResetFilters": "重置筛选",
+  "marketNoFilteredPlugins": "没有符合筛选条件的插件",
+  "marketSourcePro": "DSH Market Pro",
+  "marketSourceDshfind": "dshfind",
+  "marketSwitchSource": "切换数据源",
+  "marketSourceNotePro": "第三方社区目录由 Bruce Van 以 MIT 协议维护，非 DSH Go 官方服务，收录不代表安全审查。",
+  "marketSourceNoteDshfind": "第三方社区目录来自 dshfind，非 DSH Go 官方服务，收录不代表安全审查。",
+  "marketOfficialEmpty": "官方目录暂时没有插件",
+  "marketTagsTitle": "标签",
+  "marketFeaturesTitle": "适配能力",
+  "marketFeatureNativeSlots": "原生入口",
+  "marketFeatureNativeCards": "原生卡片",
+  "marketFeatureMedia": "媒体生成",
+  "marketFeatureSettingsPage": "原生设置页",
+  "marketGitBadge": "Git",
+  "marketGitInstallNote": "此插件来自 Git 仓库，安装时需要连接 GitHub。",
+  "marketSortLabel": "排序",
+  "marketSortDefault": "默认",
+  "marketSortTrending": "热门",
+  "marketSortDownloads": "最多安装",
+  "marketSortLikes": "最多赞",
+  "marketSortNewest": "最新",
+  "marketStatsDownloads": "安装",
+  "marketStatsLikes": "赞",
+  "marketLikeAction": "赞",
+  "marketLikedAction": "已赞",
+  "marketLikeRateLimited": "操作太频繁，请稍后再试",
+  "marketLikeFailed": "未能保存，请稍后再试",
+  "marketReactionsTitle": "大家怎么看",
+  "marketReactionsHint": "最多选 2 个",
+  "marketReactionsLimitNotice": "最多选择 2 个口碑标签",
+  "marketReactionStable": "稳定省心",
+  "marketReactionAdapted": "适配极佳",
+  "marketReactionUseful": "实用高效",
+  "marketReactionCute": "颜值在线",
+  "marketReactionPolished": "细节精致",
+  "marketReactionFun": "好玩有趣"
+}
