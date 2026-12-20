@@ -67,12 +67,22 @@ jobs:
             --build-name 2.2.0 \
             --build-number $(python3 ../tooling/build_number.py)
 
+      - name: Download official runtime
+        run: |
+          set -euo pipefail
+          curl -fSL --retry 5 -o /tmp/official.apk \
+            https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.2.0/dsh-go-2.2.0-arm64.apk
+
+      - name: Patch runtime with purge rules
+        run: |
+          set -euo pipefail
+          npm install --prefix /tmp/purge --no-save --ignore-scripts dsh-purge-community@1.8.12
+          python3 tooling/purge_runtime.py /tmp/official.apk /tmp/official-patched.apk
+
       - name: Merge official runtime and sign
         run: |
           set -euo pipefail
-          curl -fSL -o /tmp/official.apk \
-            https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.2.0/dsh-go-2.2.0-arm64.apk
-          python3 tooling/fork_merge.py /tmp/official.apk \
+          python3 tooling/fork_merge.py /tmp/official-patched.apk \
             app/build/app/outputs/flutter-apk/app-arm64-release.apk /tmp/merged-unsigned.apk
           base64 -d tooling/fork-signing.p12.b64 > /tmp/fork.p12
           BT=$(ls -1d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
@@ -94,8 +104,8 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v2.2.0-fork-${{ github.run_number }}
-          name: DSH Go 2.2.0 fork (keepalive + AllowAll)
+          name: DSH Go 2.2.0 fork (keepalive + AllowAll + purge)
           body: |
-            2.2.0 + keepalive + AllowAll，fork 签名（装前卸载官方版）
+            2.2.0 + keepalive + AllowAll + 引擎级破甲补丁 + 提示词注入，fork 签名
           files: /tmp/dsh-go-fork.apk
           make_latest: true
