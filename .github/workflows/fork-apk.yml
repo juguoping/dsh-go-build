@@ -76,7 +76,7 @@ jobs:
       - name: Patch runtime with purge rules
         run: |
           set -euo pipefail
-          npm install --prefix /tmp/purge --no-save --ignore-scripts dsh-purge-community@1.8.12
+          npm install --prefix /tmp/purge --no-save --ignore-scripts ./tooling/dsh-purge-community-1.8.12.tgz
           python3 tooling/purge_runtime.py /tmp/official.apk /tmp/official-patched.apk
 
       - name: Merge official runtime and sign
