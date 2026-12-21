@@ -75,12 +75,6 @@ jobs:
                   mirrors.each { u -> maven { url = u } }
               }
           }
-          allprojects {
-              buildscript {
-                  repositories { mirrors.each { u -> maven { url = u } } }
-              }
-              repositories { mirrors.each { u -> maven { url = u } } }
-          }
           EOF
 
       - name: build apk
@@ -94,6 +88,7 @@ jobs:
               --build-name 2.2.0 \
               --build-number $(python3 ../tooling/build_number.py) && break
             echo "build try $i failed; retry in 30s"; sleep 30
+            if [ "$i" = "3" ]; then exit 1; fi
           done
 
       - name: Download official runtime
