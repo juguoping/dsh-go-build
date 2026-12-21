@@ -97,7 +97,7 @@ class PhoneA11yService : AccessibilityService() {
                 return
             }
             // l10n:keep agent stop reason
-            stopAll(("屏幕关闭了", PhoneTasks.StopSource.SCREEN_OFF)
+            stopAll("屏幕关闭了", PhoneTasks.StopSource.SCREEN_OFF)
         }
     }
 
