@@ -57,15 +57,44 @@ jobs:
         working-directory: app
         run: flutter pub get
 
+      - name: Maven mirrors for Gradle
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/00-mirrors.gradle <<'EOF'
+          def mirrors = [
+            'https://maven.aliyun.com/repository/google',
+            'https://maven.aliyun.com/repository/central',
+            'https://maven.aliyun.com/repository/gradle-plugin',
+            'https://mirrors.cloud.tencent.com/nexus/repository/maven-public/',
+          ]
+          beforeSettings { settings ->
+              settings.pluginManagement.repositories {
+                  mirrors.each { u -> maven { url = u } }
+              }
+              settings.dependencyResolutionManagement.repositories {
+                  mirrors.each { u -> maven { url = u } }
+              }
+          }
+          allprojects {
+              buildscript {
+                  repositories { mirrors.each { u -> maven { url = u } } }
+              }
+              repositories { mirrors.each { u -> maven { url = u } } }
+          }
+          EOF
+
       - name: build apk
         working-directory: app
         env:
           GRADLE_OPTS: -Xmx6g -Dorg.gradle.daemon=false
         run: |
-          flutter build apk --release \
-            --flavor arm64 \
-            --build-name 2.2.0 \
-            --build-number $(python3 ../tooling/build_number.py)
+          for i in 1 2 3; do
+            flutter build apk --release \
+              --flavor arm64 \
+              --build-name 2.2.0 \
+              --build-number $(python3 ../tooling/build_number.py) && break
+            echo "build try $i failed; retry in 30s"; sleep 30
+          done
 
       - name: Download official runtime
         run: |
