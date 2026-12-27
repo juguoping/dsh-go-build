@@ -27,7 +27,7 @@ import io.github.ccch1mneyyy.dsh_app.runtime.RuntimeController
  *  - 划掉任务卡片时 DshService.onTaskRemoved 会再叫一次。
  */
 internal object KeepAlive {
-    const val ON = true
+    const val ON = false
 
     const val ACTION_TICK = "io.github.ccch1mneyyy.dsh_app.KEEPALIVE_TICK"
     private const val WHY_TASK_REMOVED = "task-removed"
