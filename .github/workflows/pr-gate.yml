@@ -1,0 +1,73 @@
+# PR 入口门禁——CONTRIBUTING.md「不接受外部 PR」的 CI 落地。
+# 逻辑在 .github/scripts/pr-intake/，本文件只编排。
+#
+# GitHub 从 2026-12 起默认不让公开仓库用 pull_request_target 触发工作流，原来
+# 监听 opened / reopened 的门禁因此每次都启动失败。现在改为定时扫描：每 10 分钟
+# 把所有开着的 PR 交给同一段逻辑，作者没有写权限、也不在白名单里的就留言并关闭。
+# 只检出默认分支的 .github，从不运行 PR 里的代码。
+# 维护者 reopen 视为放行（看时间线上最后一次 reopen 的人）；其他人 reopen，下一轮再关。
+name: PR Gate
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: pr-gate
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sweep:
+    if: github.repository == 'ccch1mneyyy/dsh-Go'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    steps:
+      - name: Checkout default branch only
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          sparse-checkout: .github
+          persist-credentials: false
+
+      - name: Close open pull requests from outside contributors
+        uses: actions/github-script@373c709c69115d41ff229c7e5df9f8788daa9553 # v9
+        with:
+          script: |
+            const { pathToFileURL } = await import('node:url')
+            const { join } = await import('node:path')
+            const { runPrGate } = await import(pathToFileURL(join(
+              process.env.GITHUB_WORKSPACE,
+              '.github/scripts/pr-intake/gate.mjs',
+            )).href)
+            const { data: repository } = await github.rest.repos.get(context.repo)
+            const pulls = await github.paginate(github.rest.pulls.list, {
+              ...context.repo,
+              state: 'open',
+              per_page: 100,
+            })
+            // One pull request's error must not leave the others unchecked.
+            const failed = []
+            for (const pull of pulls) {
+              try {
+                await runPrGate({
+                  github,
+                  core,
+                  context: {
+                    repo: context.repo,
+                    payload: { pull_request: { number: pull.number }, repository },
+                  },
+                })
+              } catch (error) {
+                failed.push(pull.number)
+                core.error(`PR #${pull.number}: ${error.message}`)
+              }
+            }
+            core.info(`Checked ${pulls.length} open pull requests`)
+            if (failed.length) core.setFailed(`Could not check: ${failed.map(n => `#${n}`).join(' ')}`)

@@ -1,0 +1,16 @@
+{
+  "workspaceRecoveryTitle": "Workspace index recovery",
+  "workspaceRecoveryEnable": "Use a recovery workspace index",
+  "workspaceRecoveryDisable": "Use the original index again",
+  "workspaceRecoveryHint": "Local only: switch to a separate recovery index if the main workspace index breaks.",
+  "workspaceRecoveryActive": "Using the recovery index (both original and recovery indexes are kept).",
+  "workspaceRecoveryWorking": "Working…",
+  "workspaceRecoveryEnableBody": "Restarts the local engine on a separate recovery index. Your original index, chats, plugins, and credentials stay untouched.\n\nFirst run rebuilds the list from existing folders: old names, order, and archives aren’t carried over, and empty or missing folders may not appear. Local groups and pins are kept.\n\nNote: this works around the fault without repairing the original index.",
+  "workspaceRecoveryDisableBody": "Restarts the local engine on the original index; the earlier fault may return.\n\nThe recovery index and chats created during recovery are kept, but the two indexes don’t sync. New chats may not appear in the original index; you can switch back anytime.",
+  "workspaceRecoveryEnableStart": "Enable and restart",
+  "workspaceRecoveryDisableStart": "Use original and restart",
+  "workspaceRecoveryUnavailable": "Index recovery isn’t supported in this version. Check the local engine or update the app.",
+  "workspaceRecoveryRestartIncomplete": "Mode switched, but the engine hasn’t finished stopping yet. Wait for it to stop, then start it again.",
+  "workspaceRecoverySaveFailed": "Couldn’t save index mode; engine wasn’t restarted. Check engine status and logs.",
+  "workspaceRecoveryFailed": "Operation didn’t finish. Check engine status and logs; this page reflects the active mode."
+}
